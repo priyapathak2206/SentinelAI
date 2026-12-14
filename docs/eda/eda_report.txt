@@ -1,0 +1,236 @@
+================================================================================
+SENTINELAI - NSL-KDD EXPLORATORY DATA ANALYSIS (EDA) REPORT
+================================================================================
+Generated (UTC): 2026-12-14T10:34:24.872347+00:00
+Train Source:    ml/data/raw/KDDTrain+.txt
+Test Source:     ml/data/raw/KDDTest+.txt
+
+1. DATASET DIMENSIONS & SCHEMA
+--------------------------------------------------------------------------------
+KDDTrain+: 125,973 rows x 43 columns
+KDDTest+:  22,544 rows x 43 columns
+Schema:    41 input features (38 numerical, 3 categorical), 1 target ('label'), 1 metadata ('difficulty_level' - excluded from features)
+
+Column Names & Data Types (KDDTrain+ / KDDTest+):
+  01. duration                     | role=numerical           | train_dtype=int64    | test_dtype=int64
+  02. protocol_type                | role=categorical         | train_dtype=str      | test_dtype=str
+  03. service                      | role=categorical         | train_dtype=str      | test_dtype=str
+  04. flag                         | role=categorical         | train_dtype=str      | test_dtype=str
+  05. src_bytes                    | role=numerical           | train_dtype=int64    | test_dtype=int64
+  06. dst_bytes                    | role=numerical           | train_dtype=int64    | test_dtype=int64
+  07. land                         | role=numerical           | train_dtype=int64    | test_dtype=int64
+  08. wrong_fragment               | role=numerical           | train_dtype=int64    | test_dtype=int64
+  09. urgent                       | role=numerical           | train_dtype=int64    | test_dtype=int64
+  10. hot                          | role=numerical           | train_dtype=int64    | test_dtype=int64
+  11. num_failed_logins            | role=numerical           | train_dtype=int64    | test_dtype=int64
+  12. logged_in                    | role=numerical           | train_dtype=int64    | test_dtype=int64
+  13. num_compromised              | role=numerical           | train_dtype=int64    | test_dtype=int64
+  14. root_shell                   | role=numerical           | train_dtype=int64    | test_dtype=int64
+  15. su_attempted                 | role=numerical           | train_dtype=int64    | test_dtype=int64
+  16. num_root                     | role=numerical           | train_dtype=int64    | test_dtype=int64
+  17. num_file_creations           | role=numerical           | train_dtype=int64    | test_dtype=int64
+  18. num_shells                   | role=numerical           | train_dtype=int64    | test_dtype=int64
+  19. num_access_files             | role=numerical           | train_dtype=int64    | test_dtype=int64
+  20. num_outbound_cmds            | role=numerical           | train_dtype=int64    | test_dtype=int64
+  21. is_host_login                | role=numerical           | train_dtype=int64    | test_dtype=int64
+  22. is_guest_login               | role=numerical           | train_dtype=int64    | test_dtype=int64
+  23. count                        | role=numerical           | train_dtype=int64    | test_dtype=int64
+  24. srv_count                    | role=numerical           | train_dtype=int64    | test_dtype=int64
+  25. serror_rate                  | role=numerical           | train_dtype=float64  | test_dtype=float64
+  26. srv_serror_rate              | role=numerical           | train_dtype=float64  | test_dtype=float64
+  27. rerror_rate                  | role=numerical           | train_dtype=float64  | test_dtype=float64
+  28. srv_rerror_rate              | role=numerical           | train_dtype=float64  | test_dtype=float64
+  29. same_srv_rate                | role=numerical           | train_dtype=float64  | test_dtype=float64
+  30. diff_srv_rate                | role=numerical           | train_dtype=float64  | test_dtype=float64
+  31. srv_diff_host_rate           | role=numerical           | train_dtype=float64  | test_dtype=float64
+  32. dst_host_count               | role=numerical           | train_dtype=int64    | test_dtype=int64
+  33. dst_host_srv_count           | role=numerical           | train_dtype=int64    | test_dtype=int64
+  34. dst_host_same_srv_rate       | role=numerical           | train_dtype=float64  | test_dtype=float64
+  35. dst_host_diff_srv_rate       | role=numerical           | train_dtype=float64  | test_dtype=float64
+  36. dst_host_same_src_port_rate  | role=numerical           | train_dtype=float64  | test_dtype=float64
+  37. dst_host_srv_diff_host_rate  | role=numerical           | train_dtype=float64  | test_dtype=float64
+  38. dst_host_serror_rate         | role=numerical           | train_dtype=float64  | test_dtype=float64
+  39. dst_host_srv_serror_rate     | role=numerical           | train_dtype=float64  | test_dtype=float64
+  40. dst_host_rerror_rate         | role=numerical           | train_dtype=float64  | test_dtype=float64
+  41. dst_host_srv_rerror_rate     | role=numerical           | train_dtype=float64  | test_dtype=float64
+  42. label                        | role=target              | train_dtype=str      | test_dtype=str
+  43. difficulty_level             | role=metadata (excluded) | train_dtype=int64    | test_dtype=int64
+
+2. DATA QUALITY: MISSING VALUES & DUPLICATES
+--------------------------------------------------------------------------------
+KDDTrain+ Missing Values: 0 | Exact Duplicate Rows: 0 (0.0000%) | Feature-Only Duplicates: 16
+KDDTest+  Missing Values: 0 | Exact Duplicate Rows: 0 (0.0000%) | Feature-Only Duplicates: 57
+Zero-Variance Numerical Features -> Train: ['num_outbound_cmds'] | Test: ['num_outbound_cmds']
+
+3. NORMAL VS. ATTACK DISTRIBUTION
+--------------------------------------------------------------------------------
+KDDTrain+: Normal = 67,343 (53.46%) | Attack = 58,630 (46.54%)
+KDDTest+: Normal = 9,711 (43.08%) | Attack = 12,833 (56.92%)
+
+4. INDIVIDUAL ATTACK CATEGORIES & TRAIN VS. TEST LABEL COMPARISON
+--------------------------------------------------------------------------------
+Unique Labels -> Combined: 40 | Train: 23 | Test: 38
+Labels only in Train (2): spy, warezclient
+Unseen Attack Labels only in Test (17): apache2, httptunnel, mailbomb, mscan, named, processtable, ps, saint, sendmail, snmpgetattack, snmpguess, sqlattack, udpstorm, worm, xlock, xsnoop, xterm
+Unseen Attack Records in Test: 3,750 (16.63% of KDDTest+)
+
+  Label                 Train Count    Train %   Test Count     Test %  Presence
+  --------------------------------------------------------------------------
+  normal                     67,343    53.458%        9,711    43.076%  both
+  neptune                    41,214    32.717%        4,657    20.657%  both
+  satan                       3,633     2.884%          735     3.260%  both
+  ipsweep                     3,599     2.857%          141     0.625%  both
+  smurf                       2,646     2.100%          665     2.950%  both
+  portsweep                   2,931     2.327%          157     0.696%  both
+  nmap                        1,493     1.185%           73     0.324%  both
+  back                          956     0.759%          359     1.592%  both
+  guess_passwd                   53     0.042%        1,231     5.460%  both
+  mscan                           0     0.000%          996     4.418%  test_only
+  warezmaster                    20     0.016%          944     4.187%  both
+  teardrop                      892     0.708%           12     0.053%  both
+  warezclient                   890     0.707%            0     0.000%  train_only
+  apache2                         0     0.000%          737     3.269%  test_only
+  processtable                    0     0.000%          685     3.038%  test_only
+  snmpguess                       0     0.000%          331     1.468%  test_only
+  saint                           0     0.000%          319     1.415%  test_only
+  mailbomb                        0     0.000%          293     1.300%  test_only
+  pod                           201     0.160%           41     0.182%  both
+  snmpgetattack                   0     0.000%          178     0.790%  test_only
+  httptunnel                      0     0.000%          133     0.590%  test_only
+  buffer_overflow                30     0.024%           20     0.089%  both
+  land                           18     0.014%            7     0.031%  both
+  multihop                        7     0.006%           18     0.080%  both
+  rootkit                        10     0.008%           13     0.058%  both
+  named                           0     0.000%           17     0.075%  test_only
+  ps                              0     0.000%           15     0.067%  test_only
+  sendmail                        0     0.000%           14     0.062%  test_only
+  xterm                           0     0.000%           13     0.058%  test_only
+  imap                           11     0.009%            1     0.004%  both
+  ftp_write                       8     0.006%            3     0.013%  both
+  loadmodule                      9     0.007%            2     0.009%  both
+  xlock                           0     0.000%            9     0.040%  test_only
+  phf                             4     0.003%            2     0.009%  both
+  perl                            3     0.002%            2     0.009%  both
+  xsnoop                          0     0.000%            4     0.018%  test_only
+  spy                             2     0.002%            0     0.000%  train_only
+  sqlattack                       0     0.000%            2     0.009%  test_only
+  udpstorm                        0     0.000%            2     0.009%  test_only
+  worm                            0     0.000%            2     0.009%  test_only
+
+5. CATEGORICAL FEATURE DISTRIBUTIONS & UNIQUE VALUES
+--------------------------------------------------------------------------------
+Feature 'protocol_type': Train unique=3, Test unique=3, Train-only=[], Test-only=[]
+  Train unique values: icmp, tcp, udp
+  Test  unique values: icmp, tcp, udp
+  Train Top Categories: tcp=102,689 (81.52%), udp=14,993 (11.90%), icmp=8,291 (6.58%)
+  Test  Top Categories: tcp=18,880 (83.75%), udp=2,621 (11.63%), icmp=1,043 (4.63%)
+
+Feature 'service': Train unique=70, Test unique=64, Train-only=['aol', 'harvest', 'http_2784', 'http_8001', 'red_i', 'urh_i'], Test-only=[]
+  Train unique values: IRC, X11, Z39_50, aol, auth, bgp, courier, csnet_ns, ctf, daytime, discard, domain, domain_u, echo, eco_i, ecr_i, efs, exec, finger, ftp, ftp_data, gopher, harvest, hostnames, http, http_2784, http_443, http_8001, imap4, iso_tsap, klogin, kshell, ldap, link, login, mtp, name, netbios_dgm, netbios_ns, netbios_ssn, netstat, nnsp, nntp, ntp_u, other, pm_dump, pop_2, pop_3, printer, private, red_i, remote_job, rje, shell, smtp, sql_net, ssh, sunrpc, supdup, systat, telnet, tftp_u, tim_i, time, urh_i, urp_i, uucp, uucp_path, vmnet, whois
+  Test  unique values: IRC, X11, Z39_50, auth, bgp, courier, csnet_ns, ctf, daytime, discard, domain, domain_u, echo, eco_i, ecr_i, efs, exec, finger, ftp, ftp_data, gopher, hostnames, http, http_443, imap4, iso_tsap, klogin, kshell, ldap, link, login, mtp, name, netbios_dgm, netbios_ns, netbios_ssn, netstat, nnsp, nntp, ntp_u, other, pm_dump, pop_2, pop_3, printer, private, remote_job, rje, shell, smtp, sql_net, ssh, sunrpc, supdup, systat, telnet, tftp_u, tim_i, time, urp_i, uucp, uucp_path, vmnet, whois
+  Train Top Categories: http=40,338 (32.02%), private=21,853 (17.35%), domain_u=9,043 (7.18%), smtp=7,313 (5.81%), ftp_data=6,860 (5.45%), eco_i=4,586 (3.64%), other=4,359 (3.46%), ecr_i=3,077 (2.44%), telnet=2,353 (1.87%), finger=1,767 (1.40%)
+  Test  Top Categories: http=7,853 (34.83%), private=4,774 (21.18%), telnet=1,626 (7.21%), pop_3=1,019 (4.52%), smtp=934 (4.14%), domain_u=894 (3.97%), ftp_data=851 (3.77%), other=838 (3.72%), ecr_i=752 (3.34%), ftp=692 (3.07%)
+
+Feature 'flag': Train unique=11, Test unique=11, Train-only=[], Test-only=[]
+  Train unique values: OTH, REJ, RSTO, RSTOS0, RSTR, S0, S1, S2, S3, SF, SH
+  Test  unique values: OTH, REJ, RSTO, RSTOS0, RSTR, S0, S1, S2, S3, SF, SH
+  Train Top Categories: SF=74,945 (59.49%), S0=34,851 (27.67%), REJ=11,233 (8.92%), RSTR=2,421 (1.92%), RSTO=1,562 (1.24%), S1=365 (0.29%), SH=271 (0.22%), S2=127 (0.10%), RSTOS0=103 (0.08%), S3=49 (0.04%)
+  Test  Top Categories: SF=14,875 (65.98%), REJ=3,850 (17.08%), S0=2,013 (8.93%), RSTO=773 (3.43%), RSTR=669 (2.97%), S3=249 (1.10%), SH=73 (0.32%), S1=21 (0.09%), S2=15 (0.07%), OTH=4 (0.02%)
+
+6. NUMERICAL FEATURE STATISTICS (38 INPUT FEATURES)
+--------------------------------------------------------------------------------
+KDDTrain+ Numerical Summary:
+  Feature                              Mean          Std        Min     Median            Max   Zeros %
+  ---------------------------------------------------------------------------------------------------
+  duration                          287.145     2604.515       0.00       0.00       42908.00    92.05%
+  src_bytes                       45566.743  5870331.182       0.00      44.00  1379963888.00    39.21%
+  dst_bytes                       19779.114  4021269.151       0.00       0.00  1309937401.00    53.95%
+  land                                0.000        0.014       0.00       0.00           1.00    99.98%
+  wrong_fragment                      0.023        0.254       0.00       0.00           3.00    99.13%
+  urgent                              0.000        0.014       0.00       0.00           3.00    99.99%
+  hot                                 0.204        2.150       0.00       0.00          77.00    97.88%
+  num_failed_logins                   0.001        0.045       0.00       0.00           5.00    99.90%
+  logged_in                           0.396        0.489       0.00       0.00           1.00    60.43%
+  num_compromised                     0.279       23.942       0.00       0.00        7479.00    98.98%
+  root_shell                          0.001        0.037       0.00       0.00           1.00    99.87%
+  su_attempted                        0.001        0.045       0.00       0.00           2.00    99.94%
+  num_root                            0.302       24.400       0.00       0.00        7468.00    99.48%
+  num_file_creations                  0.013        0.484       0.00       0.00          43.00    99.77%
+  num_shells                          0.000        0.022       0.00       0.00           2.00    99.96%
+  num_access_files                    0.004        0.099       0.00       0.00           9.00    99.71%
+  num_outbound_cmds                   0.000        0.000       0.00       0.00           0.00   100.00%
+  is_host_login                       0.000        0.003       0.00       0.00           1.00   100.00%
+  is_guest_login                      0.009        0.097       0.00       0.00           1.00    99.06%
+  count                              84.108      114.509       0.00      14.00         511.00     0.01%
+  srv_count                          27.738       72.636       0.00       8.00         511.00     0.01%
+  serror_rate                         0.284        0.446       0.00       0.00           1.00    68.93%
+  srv_serror_rate                     0.282        0.447       0.00       0.00           1.00    70.45%
+  rerror_rate                         0.120        0.320       0.00       0.00           1.00    87.15%
+  srv_rerror_rate                     0.121        0.324       0.00       0.00           1.00    87.14%
+  same_srv_rate                       0.661        0.440       0.00       1.00           1.00     2.20%
+  diff_srv_rate                       0.063        0.180       0.00       0.00           1.00    60.50%
+  srv_diff_host_rate                  0.097        0.260       0.00       0.00           1.00    77.46%
+  dst_host_count                    182.149       99.206       0.00     255.00         255.00     0.00%
+  dst_host_srv_count                115.653      110.703       0.00      63.00         255.00     0.00%
+  dst_host_same_srv_rate              0.521        0.449       0.00       0.51           1.00     5.50%
+  dst_host_diff_srv_rate              0.083        0.189       0.00       0.02           1.00    37.30%
+  dst_host_same_src_port_rate         0.148        0.309       0.00       0.00           1.00    50.03%
+  dst_host_srv_diff_host_rate         0.033        0.113       0.00       0.00           1.00    68.99%
+  dst_host_serror_rate                0.284        0.445       0.00       0.00           1.00    64.61%
+  dst_host_srv_serror_rate            0.278        0.446       0.00       0.00           1.00    67.76%
+  dst_host_rerror_rate                0.119        0.307       0.00       0.00           1.00    81.90%
+  dst_host_srv_rerror_rate            0.120        0.319       0.00       0.00           1.00    84.63%
+
+KDDTest+ Numerical Summary:
+  Feature                              Mean          Std        Min     Median            Max   Zeros %
+  ---------------------------------------------------------------------------------------------------
+  duration                          218.859     1407.177       0.00       0.00       57715.00    84.36%
+  src_bytes                       10395.450   472786.431       0.00      54.00    62825648.00    33.83%
+  dst_bytes                        2056.019    21219.298       0.00      46.00     1345927.00    41.55%
+  land                                0.000        0.018       0.00       0.00           1.00    99.97%
+  wrong_fragment                      0.008        0.143       0.00       0.00           3.00    99.56%
+  urgent                              0.001        0.036       0.00       0.00           3.00    99.96%
+  hot                                 0.105        0.928       0.00       0.00         101.00    95.53%
+  num_failed_logins                   0.022        0.150       0.00       0.00           4.00    97.88%
+  logged_in                           0.442        0.497       0.00       0.00           1.00    55.78%
+  num_compromised                     0.120        7.270       0.00       0.00         796.00    98.36%
+  root_shell                          0.002        0.049       0.00       0.00           1.00    99.76%
+  su_attempted                        0.000        0.021       0.00       0.00           2.00    99.98%
+  num_root                            0.115        8.042       0.00       0.00         878.00    99.79%
+  num_file_creations                  0.009        0.677       0.00       0.00         100.00    99.81%
+  num_shells                          0.001        0.048       0.00       0.00           5.00    99.92%
+  num_access_files                    0.004        0.068       0.00       0.00           4.00    99.68%
+  num_outbound_cmds                   0.000        0.000       0.00       0.00           0.00   100.00%
+  is_host_login                       0.000        0.022       0.00       0.00           1.00    99.95%
+  is_guest_login                      0.028        0.166       0.00       0.00           1.00    97.16%
+  count                              79.028      128.539       0.00       8.00         511.00     0.00%
+  srv_count                          31.124       89.063       0.00       6.00         511.00     0.00%
+  serror_rate                         0.103        0.295       0.00       0.00           1.00    85.14%
+  srv_serror_rate                     0.104        0.298       0.00       0.00           1.00    87.08%
+  rerror_rate                         0.238        0.416       0.00       0.00           1.00    74.44%
+  srv_rerror_rate                     0.235        0.416       0.00       0.00           1.00    74.95%
+  same_srv_rate                       0.740        0.412       0.00       1.00           1.00     3.30%
+  diff_srv_rate                       0.094        0.259       0.00       0.00           1.00    70.29%
+  srv_diff_host_rate                  0.098        0.254       0.00       0.00           1.00    77.93%
+  dst_host_count                    193.869       94.036       0.00     255.00         255.00     0.00%
+  dst_host_srv_count                140.751      111.784       0.00     168.00         255.00     0.00%
+  dst_host_same_srv_rate              0.609        0.436       0.00       0.92           1.00     6.11%
+  dst_host_diff_srv_rate              0.091        0.221       0.00       0.01           1.00    40.78%
+  dst_host_same_src_port_rate         0.132        0.306       0.00       0.00           1.00    56.14%
+  dst_host_srv_diff_host_rate         0.020        0.085       0.00       0.00           1.00    72.44%
+  dst_host_serror_rate                0.098        0.273       0.00       0.00           1.00    79.52%
+  dst_host_srv_serror_rate            0.099        0.282       0.00       0.00           1.00    83.91%
+  dst_host_rerror_rate                0.233        0.387       0.00       0.00           1.00    59.30%
+  dst_host_srv_rerror_rate            0.227        0.401       0.00       0.00           1.00    67.84%
+
+7. GENERATED EDA ARTIFACTS
+--------------------------------------------------------------------------------
+Report:  docs/eda/eda_report.txt
+Summary: docs/eda/eda_summary.json
+Plots:
+  - docs/eda/plots/normal_vs_attack_distribution.png
+  - docs/eda/plots/top_15_attack_categories.png
+  - docs/eda/plots/protocol_distribution.png
+  - docs/eda/plots/service_distribution.png
+  - docs/eda/plots/numerical_correlation_heatmap.png
+  - docs/eda/plots/selected_numerical_distributions.png

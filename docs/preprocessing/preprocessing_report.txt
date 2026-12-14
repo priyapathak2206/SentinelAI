@@ -1,0 +1,183 @@
+================================================================================
+SENTINELAI - DATA PREPROCESSING REPORT
+================================================================================
+Generated (UTC): 2026-12-14T10:41:40.640387+00:00
+Train Source:    ml/data/raw/KDDTrain+.txt
+Test Source:     ml/data/raw/KDDTest+.txt
+
+1. ORIGINAL & PROCESSED DIMENSIONS
+--------------------------------------------------------------------------------
+Original KDDTrain+:  125,973 rows x 43 columns
+Original KDDTest+:   22,544 rows x 43 columns
+Processed X_train:   125,973 rows x 121 features
+Processed X_test:    22,544 rows x 121 features
+Duplicate Policy:    All rows preserved; duplicate rows were NOT removed automatically.
+
+2. BINARY TARGET DISTRIBUTION (normal=0, attack=1)
+--------------------------------------------------------------------------------
+KDDTrain+: Normal (0) = 67,343 (53.46%) | Attack (1) = 58,630 (46.54%)
+KDDTest+:  Normal (0) = 9,711 (43.08%) | Attack (1) = 12,833 (56.92%)
+
+3. REMOVED & EXCLUDED COLUMNS
+--------------------------------------------------------------------------------
+Excluded Target/Metadata: ['label', 'difficulty_level']
+Removed Zero-Variance:    ['num_outbound_cmds']
+  - num_outbound_cmds: train_unique=1, std=0.0, min=0.0, max=0.0
+
+4. ENCODING, TRANSFORMATION & SCALING METHODS
+--------------------------------------------------------------------------------
+Skewed Numerical (17 features): SimpleImputer(median) -> FunctionTransformer(np.log1p) -> StandardScaler()
+Standard Numerical (20 features): SimpleImputer(median) -> StandardScaler()
+Categorical (3 features -> 84 binary columns): SimpleImputer(most_frequent) -> OneHotEncoder(handle_unknown='ignore', sparse_output=False)
+
+5. DATA LEAKAGE & UNSEEN CATEGORY CONFIRMATION
+--------------------------------------------------------------------------------
+Train/Test Leakage Avoided:      True
+  Details: KDDTrain+ and KDDTest+ were loaded separately; label and difficulty_level were removed prior to fitting; zero-variance detection, median imputers, StandardScalers, and OneHotEncoder were fit exclusively on KDDTrain+ and applied via transform() to KDDTest+.
+Unseen Test Categories Handled:  True
+  Details: OneHotEncoder is configured with handle_unknown='ignore' and verified via an unseen-category probe so unseen categories in test or inference data encode cleanly to all-zero vectors without raising errors.
+
+6. VALIDATION CHECKS
+--------------------------------------------------------------------------------
+  - missing_values_train: 0
+  - missing_values_test: 0
+  - infinite_values_train: 0
+  - infinite_values_test: 0
+  - feature_alignment_verified: True
+  - excluded_columns_absent_verified: True
+  - binary_targets_verified: True
+  - unseen_category_handling_verified: True
+  - joblib_reproducibility_verified: True
+
+7. FINAL PROCESSED FEATURE NAMES (121 TOTAL)
+--------------------------------------------------------------------------------
+  001. duration
+  002. src_bytes
+  003. dst_bytes
+  004. wrong_fragment
+  005. urgent
+  006. hot
+  007. num_failed_logins
+  008. num_compromised
+  009. su_attempted
+  010. num_root
+  011. num_file_creations
+  012. num_shells
+  013. num_access_files
+  014. count
+  015. srv_count
+  016. dst_host_count
+  017. dst_host_srv_count
+  018. land
+  019. logged_in
+  020. root_shell
+  021. is_host_login
+  022. is_guest_login
+  023. serror_rate
+  024. srv_serror_rate
+  025. rerror_rate
+  026. srv_rerror_rate
+  027. same_srv_rate
+  028. diff_srv_rate
+  029. srv_diff_host_rate
+  030. dst_host_same_srv_rate
+  031. dst_host_diff_srv_rate
+  032. dst_host_same_src_port_rate
+  033. dst_host_srv_diff_host_rate
+  034. dst_host_serror_rate
+  035. dst_host_srv_serror_rate
+  036. dst_host_rerror_rate
+  037. dst_host_srv_rerror_rate
+  038. protocol_type_icmp
+  039. protocol_type_tcp
+  040. protocol_type_udp
+  041. service_IRC
+  042. service_X11
+  043. service_Z39_50
+  044. service_aol
+  045. service_auth
+  046. service_bgp
+  047. service_courier
+  048. service_csnet_ns
+  049. service_ctf
+  050. service_daytime
+  051. service_discard
+  052. service_domain
+  053. service_domain_u
+  054. service_echo
+  055. service_eco_i
+  056. service_ecr_i
+  057. service_efs
+  058. service_exec
+  059. service_finger
+  060. service_ftp
+  061. service_ftp_data
+  062. service_gopher
+  063. service_harvest
+  064. service_hostnames
+  065. service_http
+  066. service_http_2784
+  067. service_http_443
+  068. service_http_8001
+  069. service_imap4
+  070. service_iso_tsap
+  071. service_klogin
+  072. service_kshell
+  073. service_ldap
+  074. service_link
+  075. service_login
+  076. service_mtp
+  077. service_name
+  078. service_netbios_dgm
+  079. service_netbios_ns
+  080. service_netbios_ssn
+  081. service_netstat
+  082. service_nnsp
+  083. service_nntp
+  084. service_ntp_u
+  085. service_other
+  086. service_pm_dump
+  087. service_pop_2
+  088. service_pop_3
+  089. service_printer
+  090. service_private
+  091. service_red_i
+  092. service_remote_job
+  093. service_rje
+  094. service_shell
+  095. service_smtp
+  096. service_sql_net
+  097. service_ssh
+  098. service_sunrpc
+  099. service_supdup
+  100. service_systat
+  101. service_telnet
+  102. service_tftp_u
+  103. service_tim_i
+  104. service_time
+  105. service_urh_i
+  106. service_urp_i
+  107. service_uucp
+  108. service_uucp_path
+  109. service_vmnet
+  110. service_whois
+  111. flag_OTH
+  112. flag_REJ
+  113. flag_RSTO
+  114. flag_RSTOS0
+  115. flag_RSTR
+  116. flag_S0
+  117. flag_S1
+  118. flag_S2
+  119. flag_S3
+  120. flag_SF
+  121. flag_SH
+
+8. GENERATED ARTIFACTS
+--------------------------------------------------------------------------------
+  - pipeline_joblib: ml/models/preprocessing_pipeline.joblib
+  - train_processed: ml/data/processed/train_processed.npz
+  - test_processed: ml/data/processed/test_processed.npz
+  - feature_names_json: ml/data/processed/feature_names.json
+  - metadata_json: ml/models/preprocessing_metadata.json
+  - preprocessing_report: docs/preprocessing/preprocessing_report.txt

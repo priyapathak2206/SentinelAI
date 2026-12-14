@@ -1,0 +1,3208 @@
+{
+  "project": "SentinelAI",
+  "dataset": "NSL-KDD",
+  "generated_at_utc": "2026-12-14T10:34:24.872347+00:00",
+  "sources": {
+    "train": "ml/data/raw/KDDTrain+.txt",
+    "test": "ml/data/raw/KDDTest+.txt"
+  },
+  "datasets": {
+    "train": {
+      "dataset_name": "KDDTrain+",
+      "dimensions": {
+        "rows": 125973,
+        "columns": 43
+      },
+      "column_names": [
+        "duration",
+        "protocol_type",
+        "service",
+        "flag",
+        "src_bytes",
+        "dst_bytes",
+        "land",
+        "wrong_fragment",
+        "urgent",
+        "hot",
+        "num_failed_logins",
+        "logged_in",
+        "num_compromised",
+        "root_shell",
+        "su_attempted",
+        "num_root",
+        "num_file_creations",
+        "num_shells",
+        "num_access_files",
+        "num_outbound_cmds",
+        "is_host_login",
+        "is_guest_login",
+        "count",
+        "srv_count",
+        "serror_rate",
+        "srv_serror_rate",
+        "rerror_rate",
+        "srv_rerror_rate",
+        "same_srv_rate",
+        "diff_srv_rate",
+        "srv_diff_host_rate",
+        "dst_host_count",
+        "dst_host_srv_count",
+        "dst_host_same_srv_rate",
+        "dst_host_diff_srv_rate",
+        "dst_host_same_src_port_rate",
+        "dst_host_srv_diff_host_rate",
+        "dst_host_serror_rate",
+        "dst_host_srv_serror_rate",
+        "dst_host_rerror_rate",
+        "dst_host_srv_rerror_rate",
+        "label",
+        "difficulty_level"
+      ],
+      "feature_groups": {
+        "input_feature_count": 41,
+        "numerical_feature_count": 38,
+        "categorical_feature_count": 3,
+        "target_column": "label",
+        "excluded_metadata_columns": [
+          "difficulty_level"
+        ]
+      },
+      "dtypes": {
+        "duration": "int64",
+        "protocol_type": "str",
+        "service": "str",
+        "flag": "str",
+        "src_bytes": "int64",
+        "dst_bytes": "int64",
+        "land": "int64",
+        "wrong_fragment": "int64",
+        "urgent": "int64",
+        "hot": "int64",
+        "num_failed_logins": "int64",
+        "logged_in": "int64",
+        "num_compromised": "int64",
+        "root_shell": "int64",
+        "su_attempted": "int64",
+        "num_root": "int64",
+        "num_file_creations": "int64",
+        "num_shells": "int64",
+        "num_access_files": "int64",
+        "num_outbound_cmds": "int64",
+        "is_host_login": "int64",
+        "is_guest_login": "int64",
+        "count": "int64",
+        "srv_count": "int64",
+        "serror_rate": "float64",
+        "srv_serror_rate": "float64",
+        "rerror_rate": "float64",
+        "srv_rerror_rate": "float64",
+        "same_srv_rate": "float64",
+        "diff_srv_rate": "float64",
+        "srv_diff_host_rate": "float64",
+        "dst_host_count": "int64",
+        "dst_host_srv_count": "int64",
+        "dst_host_same_srv_rate": "float64",
+        "dst_host_diff_srv_rate": "float64",
+        "dst_host_same_src_port_rate": "float64",
+        "dst_host_srv_diff_host_rate": "float64",
+        "dst_host_serror_rate": "float64",
+        "dst_host_srv_serror_rate": "float64",
+        "dst_host_rerror_rate": "float64",
+        "dst_host_srv_rerror_rate": "float64",
+        "label": "str",
+        "difficulty_level": "int64"
+      },
+      "missing_values": {
+        "total_missing": 0,
+        "columns_with_missing": {},
+        "per_column": {
+          "duration": 0,
+          "protocol_type": 0,
+          "service": 0,
+          "flag": 0,
+          "src_bytes": 0,
+          "dst_bytes": 0,
+          "land": 0,
+          "wrong_fragment": 0,
+          "urgent": 0,
+          "hot": 0,
+          "num_failed_logins": 0,
+          "logged_in": 0,
+          "num_compromised": 0,
+          "root_shell": 0,
+          "su_attempted": 0,
+          "num_root": 0,
+          "num_file_creations": 0,
+          "num_shells": 0,
+          "num_access_files": 0,
+          "num_outbound_cmds": 0,
+          "is_host_login": 0,
+          "is_guest_login": 0,
+          "count": 0,
+          "srv_count": 0,
+          "serror_rate": 0,
+          "srv_serror_rate": 0,
+          "rerror_rate": 0,
+          "srv_rerror_rate": 0,
+          "same_srv_rate": 0,
+          "diff_srv_rate": 0,
+          "srv_diff_host_rate": 0,
+          "dst_host_count": 0,
+          "dst_host_srv_count": 0,
+          "dst_host_same_srv_rate": 0,
+          "dst_host_diff_srv_rate": 0,
+          "dst_host_same_src_port_rate": 0,
+          "dst_host_srv_diff_host_rate": 0,
+          "dst_host_serror_rate": 0,
+          "dst_host_srv_serror_rate": 0,
+          "dst_host_rerror_rate": 0,
+          "dst_host_srv_rerror_rate": 0,
+          "label": 0,
+          "difficulty_level": 0
+        }
+      },
+      "duplicates": {
+        "exact_row_duplicates": 0,
+        "exact_row_duplicate_percentage": 0.0,
+        "feature_only_duplicates": 16,
+        "feature_only_duplicate_percentage": 0.0127
+      },
+      "binary_distribution": {
+        "normal": {
+          "count": 67343,
+          "percentage": 53.4583
+        },
+        "attack": {
+          "count": 58630,
+          "percentage": 46.5417
+        }
+      },
+      "label_distribution": {
+        "normal": {
+          "count": 67343,
+          "percentage": 53.4583,
+          "binary_class": "normal"
+        },
+        "neptune": {
+          "count": 41214,
+          "percentage": 32.7165,
+          "binary_class": "attack"
+        },
+        "satan": {
+          "count": 3633,
+          "percentage": 2.884,
+          "binary_class": "attack"
+        },
+        "ipsweep": {
+          "count": 3599,
+          "percentage": 2.857,
+          "binary_class": "attack"
+        },
+        "portsweep": {
+          "count": 2931,
+          "percentage": 2.3267,
+          "binary_class": "attack"
+        },
+        "smurf": {
+          "count": 2646,
+          "percentage": 2.1005,
+          "binary_class": "attack"
+        },
+        "nmap": {
+          "count": 1493,
+          "percentage": 1.1852,
+          "binary_class": "attack"
+        },
+        "back": {
+          "count": 956,
+          "percentage": 0.7589,
+          "binary_class": "attack"
+        },
+        "teardrop": {
+          "count": 892,
+          "percentage": 0.7081,
+          "binary_class": "attack"
+        },
+        "warezclient": {
+          "count": 890,
+          "percentage": 0.7065,
+          "binary_class": "attack"
+        },
+        "pod": {
+          "count": 201,
+          "percentage": 0.1596,
+          "binary_class": "attack"
+        },
+        "guess_passwd": {
+          "count": 53,
+          "percentage": 0.0421,
+          "binary_class": "attack"
+        },
+        "buffer_overflow": {
+          "count": 30,
+          "percentage": 0.0238,
+          "binary_class": "attack"
+        },
+        "warezmaster": {
+          "count": 20,
+          "percentage": 0.0159,
+          "binary_class": "attack"
+        },
+        "land": {
+          "count": 18,
+          "percentage": 0.0143,
+          "binary_class": "attack"
+        },
+        "imap": {
+          "count": 11,
+          "percentage": 0.0087,
+          "binary_class": "attack"
+        },
+        "rootkit": {
+          "count": 10,
+          "percentage": 0.0079,
+          "binary_class": "attack"
+        },
+        "loadmodule": {
+          "count": 9,
+          "percentage": 0.0071,
+          "binary_class": "attack"
+        },
+        "ftp_write": {
+          "count": 8,
+          "percentage": 0.0064,
+          "binary_class": "attack"
+        },
+        "multihop": {
+          "count": 7,
+          "percentage": 0.0056,
+          "binary_class": "attack"
+        },
+        "phf": {
+          "count": 4,
+          "percentage": 0.0032,
+          "binary_class": "attack"
+        },
+        "perl": {
+          "count": 3,
+          "percentage": 0.0024,
+          "binary_class": "attack"
+        },
+        "spy": {
+          "count": 2,
+          "percentage": 0.0016,
+          "binary_class": "attack"
+        }
+      },
+      "attack_category_distribution": {
+        "neptune": {
+          "count": 41214,
+          "percentage_of_dataset": 32.7165,
+          "percentage_of_attacks": 70.2951
+        },
+        "satan": {
+          "count": 3633,
+          "percentage_of_dataset": 2.884,
+          "percentage_of_attacks": 6.1965
+        },
+        "ipsweep": {
+          "count": 3599,
+          "percentage_of_dataset": 2.857,
+          "percentage_of_attacks": 6.1385
+        },
+        "portsweep": {
+          "count": 2931,
+          "percentage_of_dataset": 2.3267,
+          "percentage_of_attacks": 4.9991
+        },
+        "smurf": {
+          "count": 2646,
+          "percentage_of_dataset": 2.1005,
+          "percentage_of_attacks": 4.513
+        },
+        "nmap": {
+          "count": 1493,
+          "percentage_of_dataset": 1.1852,
+          "percentage_of_attacks": 2.5465
+        },
+        "back": {
+          "count": 956,
+          "percentage_of_dataset": 0.7589,
+          "percentage_of_attacks": 1.6306
+        },
+        "teardrop": {
+          "count": 892,
+          "percentage_of_dataset": 0.7081,
+          "percentage_of_attacks": 1.5214
+        },
+        "warezclient": {
+          "count": 890,
+          "percentage_of_dataset": 0.7065,
+          "percentage_of_attacks": 1.518
+        },
+        "pod": {
+          "count": 201,
+          "percentage_of_dataset": 0.1596,
+          "percentage_of_attacks": 0.3428
+        },
+        "guess_passwd": {
+          "count": 53,
+          "percentage_of_dataset": 0.0421,
+          "percentage_of_attacks": 0.0904
+        },
+        "buffer_overflow": {
+          "count": 30,
+          "percentage_of_dataset": 0.0238,
+          "percentage_of_attacks": 0.0512
+        },
+        "warezmaster": {
+          "count": 20,
+          "percentage_of_dataset": 0.0159,
+          "percentage_of_attacks": 0.0341
+        },
+        "land": {
+          "count": 18,
+          "percentage_of_dataset": 0.0143,
+          "percentage_of_attacks": 0.0307
+        },
+        "imap": {
+          "count": 11,
+          "percentage_of_dataset": 0.0087,
+          "percentage_of_attacks": 0.0188
+        },
+        "rootkit": {
+          "count": 10,
+          "percentage_of_dataset": 0.0079,
+          "percentage_of_attacks": 0.0171
+        },
+        "loadmodule": {
+          "count": 9,
+          "percentage_of_dataset": 0.0071,
+          "percentage_of_attacks": 0.0154
+        },
+        "ftp_write": {
+          "count": 8,
+          "percentage_of_dataset": 0.0064,
+          "percentage_of_attacks": 0.0136
+        },
+        "multihop": {
+          "count": 7,
+          "percentage_of_dataset": 0.0056,
+          "percentage_of_attacks": 0.0119
+        },
+        "phf": {
+          "count": 4,
+          "percentage_of_dataset": 0.0032,
+          "percentage_of_attacks": 0.0068
+        },
+        "perl": {
+          "count": 3,
+          "percentage_of_dataset": 0.0024,
+          "percentage_of_attacks": 0.0051
+        },
+        "spy": {
+          "count": 2,
+          "percentage_of_dataset": 0.0016,
+          "percentage_of_attacks": 0.0034
+        }
+      },
+      "unique_attack_categories_count": 22,
+      "categorical_features": {
+        "protocol_type": {
+          "unique_count": 3,
+          "unique_values": [
+            "icmp",
+            "tcp",
+            "udp"
+          ],
+          "distribution": {
+            "tcp": {
+              "count": 102689,
+              "percentage": 81.5167
+            },
+            "udp": {
+              "count": 14993,
+              "percentage": 11.9018
+            },
+            "icmp": {
+              "count": 8291,
+              "percentage": 6.5816
+            }
+          }
+        },
+        "service": {
+          "unique_count": 70,
+          "unique_values": [
+            "IRC",
+            "X11",
+            "Z39_50",
+            "aol",
+            "auth",
+            "bgp",
+            "courier",
+            "csnet_ns",
+            "ctf",
+            "daytime",
+            "discard",
+            "domain",
+            "domain_u",
+            "echo",
+            "eco_i",
+            "ecr_i",
+            "efs",
+            "exec",
+            "finger",
+            "ftp",
+            "ftp_data",
+            "gopher",
+            "harvest",
+            "hostnames",
+            "http",
+            "http_2784",
+            "http_443",
+            "http_8001",
+            "imap4",
+            "iso_tsap",
+            "klogin",
+            "kshell",
+            "ldap",
+            "link",
+            "login",
+            "mtp",
+            "name",
+            "netbios_dgm",
+            "netbios_ns",
+            "netbios_ssn",
+            "netstat",
+            "nnsp",
+            "nntp",
+            "ntp_u",
+            "other",
+            "pm_dump",
+            "pop_2",
+            "pop_3",
+            "printer",
+            "private",
+            "red_i",
+            "remote_job",
+            "rje",
+            "shell",
+            "smtp",
+            "sql_net",
+            "ssh",
+            "sunrpc",
+            "supdup",
+            "systat",
+            "telnet",
+            "tftp_u",
+            "tim_i",
+            "time",
+            "urh_i",
+            "urp_i",
+            "uucp",
+            "uucp_path",
+            "vmnet",
+            "whois"
+          ],
+          "distribution": {
+            "http": {
+              "count": 40338,
+              "percentage": 32.0211
+            },
+            "private": {
+              "count": 21853,
+              "percentage": 17.3474
+            },
+            "domain_u": {
+              "count": 9043,
+              "percentage": 7.1785
+            },
+            "smtp": {
+              "count": 7313,
+              "percentage": 5.8052
+            },
+            "ftp_data": {
+              "count": 6860,
+              "percentage": 5.4456
+            },
+            "eco_i": {
+              "count": 4586,
+              "percentage": 3.6405
+            },
+            "other": {
+              "count": 4359,
+              "percentage": 3.4603
+            },
+            "ecr_i": {
+              "count": 3077,
+              "percentage": 2.4426
+            },
+            "telnet": {
+              "count": 2353,
+              "percentage": 1.8679
+            },
+            "finger": {
+              "count": 1767,
+              "percentage": 1.4027
+            },
+            "ftp": {
+              "count": 1754,
+              "percentage": 1.3924
+            },
+            "auth": {
+              "count": 955,
+              "percentage": 0.7581
+            },
+            "Z39_50": {
+              "count": 862,
+              "percentage": 0.6843
+            },
+            "uucp": {
+              "count": 780,
+              "percentage": 0.6192
+            },
+            "courier": {
+              "count": 734,
+              "percentage": 0.5827
+            },
+            "bgp": {
+              "count": 710,
+              "percentage": 0.5636
+            },
+            "whois": {
+              "count": 693,
+              "percentage": 0.5501
+            },
+            "uucp_path": {
+              "count": 689,
+              "percentage": 0.5469
+            },
+            "iso_tsap": {
+              "count": 687,
+              "percentage": 0.5454
+            },
+            "time": {
+              "count": 654,
+              "percentage": 0.5192
+            },
+            "imap4": {
+              "count": 647,
+              "percentage": 0.5136
+            },
+            "nnsp": {
+              "count": 630,
+              "percentage": 0.5001
+            },
+            "vmnet": {
+              "count": 617,
+              "percentage": 0.4898
+            },
+            "urp_i": {
+              "count": 602,
+              "percentage": 0.4779
+            },
+            "domain": {
+              "count": 569,
+              "percentage": 0.4517
+            },
+            "ctf": {
+              "count": 563,
+              "percentage": 0.4469
+            },
+            "csnet_ns": {
+              "count": 545,
+              "percentage": 0.4326
+            },
+            "supdup": {
+              "count": 544,
+              "percentage": 0.4318
+            },
+            "discard": {
+              "count": 538,
+              "percentage": 0.4271
+            },
+            "http_443": {
+              "count": 530,
+              "percentage": 0.4207
+            },
+            "daytime": {
+              "count": 521,
+              "percentage": 0.4136
+            },
+            "gopher": {
+              "count": 518,
+              "percentage": 0.4112
+            },
+            "efs": {
+              "count": 485,
+              "percentage": 0.385
+            },
+            "systat": {
+              "count": 477,
+              "percentage": 0.3787
+            },
+            "link": {
+              "count": 475,
+              "percentage": 0.3771
+            },
+            "exec": {
+              "count": 474,
+              "percentage": 0.3763
+            },
+            "hostnames": {
+              "count": 460,
+              "percentage": 0.3652
+            },
+            "name": {
+              "count": 451,
+              "percentage": 0.358
+            },
+            "mtp": {
+              "count": 439,
+              "percentage": 0.3485
+            },
+            "echo": {
+              "count": 434,
+              "percentage": 0.3445
+            },
+            "klogin": {
+              "count": 433,
+              "percentage": 0.3437
+            },
+            "login": {
+              "count": 429,
+              "percentage": 0.3405
+            },
+            "ldap": {
+              "count": 410,
+              "percentage": 0.3255
+            },
+            "netbios_dgm": {
+              "count": 405,
+              "percentage": 0.3215
+            },
+            "sunrpc": {
+              "count": 381,
+              "percentage": 0.3024
+            },
+            "netbios_ssn": {
+              "count": 362,
+              "percentage": 0.2874
+            },
+            "netstat": {
+              "count": 360,
+              "percentage": 0.2858
+            },
+            "netbios_ns": {
+              "count": 347,
+              "percentage": 0.2755
+            },
+            "ssh": {
+              "count": 311,
+              "percentage": 0.2469
+            },
+            "kshell": {
+              "count": 299,
+              "percentage": 0.2374
+            },
+            "nntp": {
+              "count": 296,
+              "percentage": 0.235
+            },
+            "pop_3": {
+              "count": 264,
+              "percentage": 0.2096
+            },
+            "sql_net": {
+              "count": 245,
+              "percentage": 0.1945
+            },
+            "IRC": {
+              "count": 187,
+              "percentage": 0.1484
+            },
+            "ntp_u": {
+              "count": 168,
+              "percentage": 0.1334
+            },
+            "rje": {
+              "count": 86,
+              "percentage": 0.0683
+            },
+            "remote_job": {
+              "count": 78,
+              "percentage": 0.0619
+            },
+            "pop_2": {
+              "count": 78,
+              "percentage": 0.0619
+            },
+            "X11": {
+              "count": 73,
+              "percentage": 0.0579
+            },
+            "printer": {
+              "count": 69,
+              "percentage": 0.0548
+            },
+            "shell": {
+              "count": 65,
+              "percentage": 0.0516
+            },
+            "urh_i": {
+              "count": 10,
+              "percentage": 0.0079
+            },
+            "tim_i": {
+              "count": 8,
+              "percentage": 0.0064
+            },
+            "red_i": {
+              "count": 8,
+              "percentage": 0.0064
+            },
+            "pm_dump": {
+              "count": 5,
+              "percentage": 0.004
+            },
+            "tftp_u": {
+              "count": 3,
+              "percentage": 0.0024
+            },
+            "http_8001": {
+              "count": 2,
+              "percentage": 0.0016
+            },
+            "aol": {
+              "count": 2,
+              "percentage": 0.0016
+            },
+            "harvest": {
+              "count": 2,
+              "percentage": 0.0016
+            },
+            "http_2784": {
+              "count": 1,
+              "percentage": 0.0008
+            }
+          }
+        },
+        "flag": {
+          "unique_count": 11,
+          "unique_values": [
+            "OTH",
+            "REJ",
+            "RSTO",
+            "RSTOS0",
+            "RSTR",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "SF",
+            "SH"
+          ],
+          "distribution": {
+            "SF": {
+              "count": 74945,
+              "percentage": 59.4929
+            },
+            "S0": {
+              "count": 34851,
+              "percentage": 27.6655
+            },
+            "REJ": {
+              "count": 11233,
+              "percentage": 8.917
+            },
+            "RSTR": {
+              "count": 2421,
+              "percentage": 1.9218
+            },
+            "RSTO": {
+              "count": 1562,
+              "percentage": 1.2399
+            },
+            "S1": {
+              "count": 365,
+              "percentage": 0.2897
+            },
+            "SH": {
+              "count": 271,
+              "percentage": 0.2151
+            },
+            "S2": {
+              "count": 127,
+              "percentage": 0.1008
+            },
+            "RSTOS0": {
+              "count": 103,
+              "percentage": 0.0818
+            },
+            "S3": {
+              "count": 49,
+              "percentage": 0.0389
+            },
+            "OTH": {
+              "count": 46,
+              "percentage": 0.0365
+            }
+          }
+        }
+      },
+      "numerical_features": {
+        "duration": {
+          "count": 125973,
+          "mean": 287.1446500440571,
+          "std": 2604.5153098675896,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 42908.0,
+          "zero_count": 115955,
+          "zero_percentage": 92.0475
+        },
+        "src_bytes": {
+          "count": 125973,
+          "mean": 45566.74300048423,
+          "std": 5870331.181893551,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 44.0,
+          "q75": 276.0,
+          "max": 1379963888.0,
+          "zero_count": 49392,
+          "zero_percentage": 39.2084
+        },
+        "dst_bytes": {
+          "count": 125973,
+          "mean": 19779.114421344257,
+          "std": 4021269.1514414395,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 516.0,
+          "max": 1309937401.0,
+          "zero_count": 67967,
+          "zero_percentage": 53.9536
+        },
+        "land": {
+          "count": 125973,
+          "mean": 0.00019845522453224102,
+          "std": 0.014086071671513095,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 125948,
+          "zero_percentage": 99.9802
+        },
+        "wrong_fragment": {
+          "count": 125973,
+          "mean": 0.022687401268525795,
+          "std": 0.2535299859520128,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 3.0,
+          "zero_count": 124883,
+          "zero_percentage": 99.1347
+        },
+        "urgent": {
+          "count": 125973,
+          "mean": 0.00011113492573805498,
+          "std": 0.014366026620154232,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 3.0,
+          "zero_count": 125964,
+          "zero_percentage": 99.9929
+        },
+        "hot": {
+          "count": 125973,
+          "mean": 0.20440888126820828,
+          "std": 2.149968433704761,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 77.0,
+          "zero_count": 123302,
+          "zero_percentage": 97.8797
+        },
+        "num_failed_logins": {
+          "count": 125973,
+          "mean": 0.0012224841831186047,
+          "std": 0.04523913898132981,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 5.0,
+          "zero_count": 125851,
+          "zero_percentage": 99.9032
+        },
+        "logged_in": {
+          "count": 125973,
+          "mean": 0.3957355941352512,
+          "std": 0.4890100530052412,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 1.0,
+          "max": 1.0,
+          "zero_count": 76121,
+          "zero_percentage": 60.4264
+        },
+        "num_compromised": {
+          "count": 125973,
+          "mean": 0.279250315543807,
+          "std": 23.94204224279511,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 7479.0,
+          "zero_count": 124687,
+          "zero_percentage": 98.9791
+        },
+        "root_shell": {
+          "count": 125973,
+          "mean": 0.0013415573178379495,
+          "std": 0.0366028438397986,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 125804,
+          "zero_percentage": 99.8658
+        },
+        "su_attempted": {
+          "count": 125973,
+          "mean": 0.0011034110483992602,
+          "std": 0.045154383813865585,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 2.0,
+          "zero_count": 125893,
+          "zero_percentage": 99.9365
+        },
+        "num_root": {
+          "count": 125973,
+          "mean": 0.30219173949973405,
+          "std": 24.399618088837414,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 7468.0,
+          "zero_count": 125324,
+          "zero_percentage": 99.4848
+        },
+        "num_file_creations": {
+          "count": 125973,
+          "mean": 0.012669381534138267,
+          "std": 0.48393506939604297,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 43.0,
+          "zero_count": 125686,
+          "zero_percentage": 99.7722
+        },
+        "num_shells": {
+          "count": 125973,
+          "mean": 0.00041278686702706137,
+          "std": 0.022181128678694182,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 2.0,
+          "zero_count": 125926,
+          "zero_percentage": 99.9627
+        },
+        "num_access_files": {
+          "count": 125973,
+          "mean": 0.004096115834345455,
+          "std": 0.09936955575066143,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 9.0,
+          "zero_count": 125602,
+          "zero_percentage": 99.7055
+        },
+        "num_outbound_cmds": {
+          "count": 125973,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0,
+          "zero_count": 125973,
+          "zero_percentage": 100.0
+        },
+        "is_host_login": {
+          "count": 125973,
+          "mean": 7.938208981289641e-06,
+          "std": 0.002817482738419109,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 125972,
+          "zero_percentage": 99.9992
+        },
+        "is_guest_login": {
+          "count": 125973,
+          "mean": 0.009422654060790804,
+          "std": 0.09661232709143108,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 124786,
+          "zero_percentage": 99.0577
+        },
+        "count": {
+          "count": 125973,
+          "mean": 84.1075547934875,
+          "std": 114.50860735418408,
+          "min": 0.0,
+          "q25": 2.0,
+          "median": 14.0,
+          "q75": 143.0,
+          "max": 511.0,
+          "zero_count": 13,
+          "zero_percentage": 0.0103
+        },
+        "srv_count": {
+          "count": 125973,
+          "mean": 27.737888277646796,
+          "std": 72.63583964723836,
+          "min": 0.0,
+          "q25": 2.0,
+          "median": 8.0,
+          "q75": 18.0,
+          "max": 511.0,
+          "zero_count": 13,
+          "zero_percentage": 0.0103
+        },
+        "serror_rate": {
+          "count": 125973,
+          "mean": 0.2844845323997999,
+          "std": 0.4464556243310233,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 1.0,
+          "max": 1.0,
+          "zero_count": 86829,
+          "zero_percentage": 68.9267
+        },
+        "srv_serror_rate": {
+          "count": 125973,
+          "mean": 0.282485373849952,
+          "std": 0.4470224983640168,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 1.0,
+          "max": 1.0,
+          "zero_count": 88754,
+          "zero_percentage": 70.4548
+        },
+        "rerror_rate": {
+          "count": 125973,
+          "mean": 0.11995848316702785,
+          "std": 0.3204355207495171,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 109783,
+          "zero_percentage": 87.148
+        },
+        "srv_rerror_rate": {
+          "count": 125973,
+          "mean": 0.12118326943075103,
+          "std": 0.32364722800546286,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 109767,
+          "zero_percentage": 87.1353
+        },
+        "same_srv_rate": {
+          "count": 125973,
+          "mean": 0.6609276591015536,
+          "std": 0.4396228624074802,
+          "min": 0.0,
+          "q25": 0.09,
+          "median": 1.0,
+          "q75": 1.0,
+          "max": 1.0,
+          "zero_count": 2766,
+          "zero_percentage": 2.1957
+        },
+        "diff_srv_rate": {
+          "count": 125973,
+          "mean": 0.06305263826375493,
+          "std": 0.18031440750857486,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.06,
+          "max": 1.0,
+          "zero_count": 76217,
+          "zero_percentage": 60.5026
+        },
+        "srv_diff_host_rate": {
+          "count": 125973,
+          "mean": 0.09732164828971288,
+          "std": 0.2598304981211585,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 97574,
+          "zero_percentage": 77.4563
+        },
+        "dst_host_count": {
+          "count": 125973,
+          "mean": 182.14894461511594,
+          "std": 99.20621303459784,
+          "min": 0.0,
+          "q25": 82.0,
+          "median": 255.0,
+          "q75": 255.0,
+          "max": 255.0,
+          "zero_count": 3,
+          "zero_percentage": 0.0024
+        },
+        "dst_host_srv_count": {
+          "count": 125973,
+          "mean": 115.65300500900987,
+          "std": 110.70274078086479,
+          "min": 0.0,
+          "q25": 10.0,
+          "median": 63.0,
+          "q75": 255.0,
+          "max": 255.0,
+          "zero_count": 3,
+          "zero_percentage": 0.0024
+        },
+        "dst_host_same_srv_rate": {
+          "count": 125973,
+          "mean": 0.5212416946488533,
+          "std": 0.4489493637176792,
+          "min": 0.0,
+          "q25": 0.05,
+          "median": 0.51,
+          "q75": 1.0,
+          "max": 1.0,
+          "zero_count": 6927,
+          "zero_percentage": 5.4988
+        },
+        "dst_host_diff_srv_rate": {
+          "count": 125973,
+          "mean": 0.08295110857088424,
+          "std": 0.18892179990461463,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.02,
+          "q75": 0.07,
+          "max": 1.0,
+          "zero_count": 46989,
+          "zero_percentage": 37.3009
+        },
+        "dst_host_same_src_port_rate": {
+          "count": 125973,
+          "mean": 0.14837885896184103,
+          "std": 0.30899713037298776,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.06,
+          "max": 1.0,
+          "zero_count": 63023,
+          "zero_percentage": 50.029
+        },
+        "dst_host_srv_diff_host_rate": {
+          "count": 125973,
+          "mean": 0.03254244957252744,
+          "std": 0.1125638048811898,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.02,
+          "max": 1.0,
+          "zero_count": 86904,
+          "zero_percentage": 68.9862
+        },
+        "dst_host_serror_rate": {
+          "count": 125973,
+          "mean": 0.28445246203551555,
+          "std": 0.4447840503164888,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 1.0,
+          "max": 1.0,
+          "zero_count": 81386,
+          "zero_percentage": 64.6059
+        },
+        "dst_host_srv_serror_rate": {
+          "count": 125973,
+          "mean": 0.27848451652338196,
+          "std": 0.4456691238860302,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 1.0,
+          "max": 1.0,
+          "zero_count": 85360,
+          "zero_percentage": 67.7606
+        },
+        "dst_host_rerror_rate": {
+          "count": 125973,
+          "mean": 0.11883181316631342,
+          "std": 0.30655745802516937,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 103178,
+          "zero_percentage": 81.9049
+        },
+        "dst_host_srv_rerror_rate": {
+          "count": 125973,
+          "mean": 0.12023989267541457,
+          "std": 0.31945939045523164,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 106616,
+          "zero_percentage": 84.634
+        }
+      },
+      "zero_variance_numerical_features": [
+        "num_outbound_cmds"
+      ],
+      "difficulty_level_summary": {
+        "min": 0,
+        "max": 21,
+        "mean": 19.5041,
+        "median": 20.0,
+        "note": "Metadata only; excluded from ML input features."
+      }
+    },
+    "test": {
+      "dataset_name": "KDDTest+",
+      "dimensions": {
+        "rows": 22544,
+        "columns": 43
+      },
+      "column_names": [
+        "duration",
+        "protocol_type",
+        "service",
+        "flag",
+        "src_bytes",
+        "dst_bytes",
+        "land",
+        "wrong_fragment",
+        "urgent",
+        "hot",
+        "num_failed_logins",
+        "logged_in",
+        "num_compromised",
+        "root_shell",
+        "su_attempted",
+        "num_root",
+        "num_file_creations",
+        "num_shells",
+        "num_access_files",
+        "num_outbound_cmds",
+        "is_host_login",
+        "is_guest_login",
+        "count",
+        "srv_count",
+        "serror_rate",
+        "srv_serror_rate",
+        "rerror_rate",
+        "srv_rerror_rate",
+        "same_srv_rate",
+        "diff_srv_rate",
+        "srv_diff_host_rate",
+        "dst_host_count",
+        "dst_host_srv_count",
+        "dst_host_same_srv_rate",
+        "dst_host_diff_srv_rate",
+        "dst_host_same_src_port_rate",
+        "dst_host_srv_diff_host_rate",
+        "dst_host_serror_rate",
+        "dst_host_srv_serror_rate",
+        "dst_host_rerror_rate",
+        "dst_host_srv_rerror_rate",
+        "label",
+        "difficulty_level"
+      ],
+      "feature_groups": {
+        "input_feature_count": 41,
+        "numerical_feature_count": 38,
+        "categorical_feature_count": 3,
+        "target_column": "label",
+        "excluded_metadata_columns": [
+          "difficulty_level"
+        ]
+      },
+      "dtypes": {
+        "duration": "int64",
+        "protocol_type": "str",
+        "service": "str",
+        "flag": "str",
+        "src_bytes": "int64",
+        "dst_bytes": "int64",
+        "land": "int64",
+        "wrong_fragment": "int64",
+        "urgent": "int64",
+        "hot": "int64",
+        "num_failed_logins": "int64",
+        "logged_in": "int64",
+        "num_compromised": "int64",
+        "root_shell": "int64",
+        "su_attempted": "int64",
+        "num_root": "int64",
+        "num_file_creations": "int64",
+        "num_shells": "int64",
+        "num_access_files": "int64",
+        "num_outbound_cmds": "int64",
+        "is_host_login": "int64",
+        "is_guest_login": "int64",
+        "count": "int64",
+        "srv_count": "int64",
+        "serror_rate": "float64",
+        "srv_serror_rate": "float64",
+        "rerror_rate": "float64",
+        "srv_rerror_rate": "float64",
+        "same_srv_rate": "float64",
+        "diff_srv_rate": "float64",
+        "srv_diff_host_rate": "float64",
+        "dst_host_count": "int64",
+        "dst_host_srv_count": "int64",
+        "dst_host_same_srv_rate": "float64",
+        "dst_host_diff_srv_rate": "float64",
+        "dst_host_same_src_port_rate": "float64",
+        "dst_host_srv_diff_host_rate": "float64",
+        "dst_host_serror_rate": "float64",
+        "dst_host_srv_serror_rate": "float64",
+        "dst_host_rerror_rate": "float64",
+        "dst_host_srv_rerror_rate": "float64",
+        "label": "str",
+        "difficulty_level": "int64"
+      },
+      "missing_values": {
+        "total_missing": 0,
+        "columns_with_missing": {},
+        "per_column": {
+          "duration": 0,
+          "protocol_type": 0,
+          "service": 0,
+          "flag": 0,
+          "src_bytes": 0,
+          "dst_bytes": 0,
+          "land": 0,
+          "wrong_fragment": 0,
+          "urgent": 0,
+          "hot": 0,
+          "num_failed_logins": 0,
+          "logged_in": 0,
+          "num_compromised": 0,
+          "root_shell": 0,
+          "su_attempted": 0,
+          "num_root": 0,
+          "num_file_creations": 0,
+          "num_shells": 0,
+          "num_access_files": 0,
+          "num_outbound_cmds": 0,
+          "is_host_login": 0,
+          "is_guest_login": 0,
+          "count": 0,
+          "srv_count": 0,
+          "serror_rate": 0,
+          "srv_serror_rate": 0,
+          "rerror_rate": 0,
+          "srv_rerror_rate": 0,
+          "same_srv_rate": 0,
+          "diff_srv_rate": 0,
+          "srv_diff_host_rate": 0,
+          "dst_host_count": 0,
+          "dst_host_srv_count": 0,
+          "dst_host_same_srv_rate": 0,
+          "dst_host_diff_srv_rate": 0,
+          "dst_host_same_src_port_rate": 0,
+          "dst_host_srv_diff_host_rate": 0,
+          "dst_host_serror_rate": 0,
+          "dst_host_srv_serror_rate": 0,
+          "dst_host_rerror_rate": 0,
+          "dst_host_srv_rerror_rate": 0,
+          "label": 0,
+          "difficulty_level": 0
+        }
+      },
+      "duplicates": {
+        "exact_row_duplicates": 0,
+        "exact_row_duplicate_percentage": 0.0,
+        "feature_only_duplicates": 57,
+        "feature_only_duplicate_percentage": 0.2528
+      },
+      "binary_distribution": {
+        "normal": {
+          "count": 9711,
+          "percentage": 43.0758
+        },
+        "attack": {
+          "count": 12833,
+          "percentage": 56.9242
+        }
+      },
+      "label_distribution": {
+        "normal": {
+          "count": 9711,
+          "percentage": 43.0758,
+          "binary_class": "normal"
+        },
+        "neptune": {
+          "count": 4657,
+          "percentage": 20.6574,
+          "binary_class": "attack"
+        },
+        "guess_passwd": {
+          "count": 1231,
+          "percentage": 5.4604,
+          "binary_class": "attack"
+        },
+        "mscan": {
+          "count": 996,
+          "percentage": 4.418,
+          "binary_class": "attack"
+        },
+        "warezmaster": {
+          "count": 944,
+          "percentage": 4.1874,
+          "binary_class": "attack"
+        },
+        "apache2": {
+          "count": 737,
+          "percentage": 3.2692,
+          "binary_class": "attack"
+        },
+        "satan": {
+          "count": 735,
+          "percentage": 3.2603,
+          "binary_class": "attack"
+        },
+        "processtable": {
+          "count": 685,
+          "percentage": 3.0385,
+          "binary_class": "attack"
+        },
+        "smurf": {
+          "count": 665,
+          "percentage": 2.9498,
+          "binary_class": "attack"
+        },
+        "back": {
+          "count": 359,
+          "percentage": 1.5924,
+          "binary_class": "attack"
+        },
+        "snmpguess": {
+          "count": 331,
+          "percentage": 1.4682,
+          "binary_class": "attack"
+        },
+        "saint": {
+          "count": 319,
+          "percentage": 1.415,
+          "binary_class": "attack"
+        },
+        "mailbomb": {
+          "count": 293,
+          "percentage": 1.2997,
+          "binary_class": "attack"
+        },
+        "snmpgetattack": {
+          "count": 178,
+          "percentage": 0.7896,
+          "binary_class": "attack"
+        },
+        "portsweep": {
+          "count": 157,
+          "percentage": 0.6964,
+          "binary_class": "attack"
+        },
+        "ipsweep": {
+          "count": 141,
+          "percentage": 0.6254,
+          "binary_class": "attack"
+        },
+        "httptunnel": {
+          "count": 133,
+          "percentage": 0.59,
+          "binary_class": "attack"
+        },
+        "nmap": {
+          "count": 73,
+          "percentage": 0.3238,
+          "binary_class": "attack"
+        },
+        "pod": {
+          "count": 41,
+          "percentage": 0.1819,
+          "binary_class": "attack"
+        },
+        "buffer_overflow": {
+          "count": 20,
+          "percentage": 0.0887,
+          "binary_class": "attack"
+        },
+        "multihop": {
+          "count": 18,
+          "percentage": 0.0798,
+          "binary_class": "attack"
+        },
+        "named": {
+          "count": 17,
+          "percentage": 0.0754,
+          "binary_class": "attack"
+        },
+        "ps": {
+          "count": 15,
+          "percentage": 0.0665,
+          "binary_class": "attack"
+        },
+        "sendmail": {
+          "count": 14,
+          "percentage": 0.0621,
+          "binary_class": "attack"
+        },
+        "xterm": {
+          "count": 13,
+          "percentage": 0.0577,
+          "binary_class": "attack"
+        },
+        "rootkit": {
+          "count": 13,
+          "percentage": 0.0577,
+          "binary_class": "attack"
+        },
+        "teardrop": {
+          "count": 12,
+          "percentage": 0.0532,
+          "binary_class": "attack"
+        },
+        "xlock": {
+          "count": 9,
+          "percentage": 0.0399,
+          "binary_class": "attack"
+        },
+        "land": {
+          "count": 7,
+          "percentage": 0.0311,
+          "binary_class": "attack"
+        },
+        "xsnoop": {
+          "count": 4,
+          "percentage": 0.0177,
+          "binary_class": "attack"
+        },
+        "ftp_write": {
+          "count": 3,
+          "percentage": 0.0133,
+          "binary_class": "attack"
+        },
+        "loadmodule": {
+          "count": 2,
+          "percentage": 0.0089,
+          "binary_class": "attack"
+        },
+        "worm": {
+          "count": 2,
+          "percentage": 0.0089,
+          "binary_class": "attack"
+        },
+        "perl": {
+          "count": 2,
+          "percentage": 0.0089,
+          "binary_class": "attack"
+        },
+        "sqlattack": {
+          "count": 2,
+          "percentage": 0.0089,
+          "binary_class": "attack"
+        },
+        "udpstorm": {
+          "count": 2,
+          "percentage": 0.0089,
+          "binary_class": "attack"
+        },
+        "phf": {
+          "count": 2,
+          "percentage": 0.0089,
+          "binary_class": "attack"
+        },
+        "imap": {
+          "count": 1,
+          "percentage": 0.0044,
+          "binary_class": "attack"
+        }
+      },
+      "attack_category_distribution": {
+        "neptune": {
+          "count": 4657,
+          "percentage_of_dataset": 20.6574,
+          "percentage_of_attacks": 36.2893
+        },
+        "guess_passwd": {
+          "count": 1231,
+          "percentage_of_dataset": 5.4604,
+          "percentage_of_attacks": 9.5925
+        },
+        "mscan": {
+          "count": 996,
+          "percentage_of_dataset": 4.418,
+          "percentage_of_attacks": 7.7612
+        },
+        "warezmaster": {
+          "count": 944,
+          "percentage_of_dataset": 4.1874,
+          "percentage_of_attacks": 7.356
+        },
+        "apache2": {
+          "count": 737,
+          "percentage_of_dataset": 3.2692,
+          "percentage_of_attacks": 5.743
+        },
+        "satan": {
+          "count": 735,
+          "percentage_of_dataset": 3.2603,
+          "percentage_of_attacks": 5.7274
+        },
+        "processtable": {
+          "count": 685,
+          "percentage_of_dataset": 3.0385,
+          "percentage_of_attacks": 5.3378
+        },
+        "smurf": {
+          "count": 665,
+          "percentage_of_dataset": 2.9498,
+          "percentage_of_attacks": 5.182
+        },
+        "back": {
+          "count": 359,
+          "percentage_of_dataset": 1.5924,
+          "percentage_of_attacks": 2.7975
+        },
+        "snmpguess": {
+          "count": 331,
+          "percentage_of_dataset": 1.4682,
+          "percentage_of_attacks": 2.5793
+        },
+        "saint": {
+          "count": 319,
+          "percentage_of_dataset": 1.415,
+          "percentage_of_attacks": 2.4858
+        },
+        "mailbomb": {
+          "count": 293,
+          "percentage_of_dataset": 1.2997,
+          "percentage_of_attacks": 2.2832
+        },
+        "snmpgetattack": {
+          "count": 178,
+          "percentage_of_dataset": 0.7896,
+          "percentage_of_attacks": 1.387
+        },
+        "portsweep": {
+          "count": 157,
+          "percentage_of_dataset": 0.6964,
+          "percentage_of_attacks": 1.2234
+        },
+        "ipsweep": {
+          "count": 141,
+          "percentage_of_dataset": 0.6254,
+          "percentage_of_attacks": 1.0987
+        },
+        "httptunnel": {
+          "count": 133,
+          "percentage_of_dataset": 0.59,
+          "percentage_of_attacks": 1.0364
+        },
+        "nmap": {
+          "count": 73,
+          "percentage_of_dataset": 0.3238,
+          "percentage_of_attacks": 0.5688
+        },
+        "pod": {
+          "count": 41,
+          "percentage_of_dataset": 0.1819,
+          "percentage_of_attacks": 0.3195
+        },
+        "buffer_overflow": {
+          "count": 20,
+          "percentage_of_dataset": 0.0887,
+          "percentage_of_attacks": 0.1558
+        },
+        "multihop": {
+          "count": 18,
+          "percentage_of_dataset": 0.0798,
+          "percentage_of_attacks": 0.1403
+        },
+        "named": {
+          "count": 17,
+          "percentage_of_dataset": 0.0754,
+          "percentage_of_attacks": 0.1325
+        },
+        "ps": {
+          "count": 15,
+          "percentage_of_dataset": 0.0665,
+          "percentage_of_attacks": 0.1169
+        },
+        "sendmail": {
+          "count": 14,
+          "percentage_of_dataset": 0.0621,
+          "percentage_of_attacks": 0.1091
+        },
+        "xterm": {
+          "count": 13,
+          "percentage_of_dataset": 0.0577,
+          "percentage_of_attacks": 0.1013
+        },
+        "rootkit": {
+          "count": 13,
+          "percentage_of_dataset": 0.0577,
+          "percentage_of_attacks": 0.1013
+        },
+        "teardrop": {
+          "count": 12,
+          "percentage_of_dataset": 0.0532,
+          "percentage_of_attacks": 0.0935
+        },
+        "xlock": {
+          "count": 9,
+          "percentage_of_dataset": 0.0399,
+          "percentage_of_attacks": 0.0701
+        },
+        "land": {
+          "count": 7,
+          "percentage_of_dataset": 0.0311,
+          "percentage_of_attacks": 0.0545
+        },
+        "xsnoop": {
+          "count": 4,
+          "percentage_of_dataset": 0.0177,
+          "percentage_of_attacks": 0.0312
+        },
+        "ftp_write": {
+          "count": 3,
+          "percentage_of_dataset": 0.0133,
+          "percentage_of_attacks": 0.0234
+        },
+        "loadmodule": {
+          "count": 2,
+          "percentage_of_dataset": 0.0089,
+          "percentage_of_attacks": 0.0156
+        },
+        "worm": {
+          "count": 2,
+          "percentage_of_dataset": 0.0089,
+          "percentage_of_attacks": 0.0156
+        },
+        "perl": {
+          "count": 2,
+          "percentage_of_dataset": 0.0089,
+          "percentage_of_attacks": 0.0156
+        },
+        "sqlattack": {
+          "count": 2,
+          "percentage_of_dataset": 0.0089,
+          "percentage_of_attacks": 0.0156
+        },
+        "udpstorm": {
+          "count": 2,
+          "percentage_of_dataset": 0.0089,
+          "percentage_of_attacks": 0.0156
+        },
+        "phf": {
+          "count": 2,
+          "percentage_of_dataset": 0.0089,
+          "percentage_of_attacks": 0.0156
+        },
+        "imap": {
+          "count": 1,
+          "percentage_of_dataset": 0.0044,
+          "percentage_of_attacks": 0.0078
+        }
+      },
+      "unique_attack_categories_count": 37,
+      "categorical_features": {
+        "protocol_type": {
+          "unique_count": 3,
+          "unique_values": [
+            "icmp",
+            "tcp",
+            "udp"
+          ],
+          "distribution": {
+            "tcp": {
+              "count": 18880,
+              "percentage": 83.7473
+            },
+            "udp": {
+              "count": 2621,
+              "percentage": 11.6262
+            },
+            "icmp": {
+              "count": 1043,
+              "percentage": 4.6265
+            }
+          }
+        },
+        "service": {
+          "unique_count": 64,
+          "unique_values": [
+            "IRC",
+            "X11",
+            "Z39_50",
+            "auth",
+            "bgp",
+            "courier",
+            "csnet_ns",
+            "ctf",
+            "daytime",
+            "discard",
+            "domain",
+            "domain_u",
+            "echo",
+            "eco_i",
+            "ecr_i",
+            "efs",
+            "exec",
+            "finger",
+            "ftp",
+            "ftp_data",
+            "gopher",
+            "hostnames",
+            "http",
+            "http_443",
+            "imap4",
+            "iso_tsap",
+            "klogin",
+            "kshell",
+            "ldap",
+            "link",
+            "login",
+            "mtp",
+            "name",
+            "netbios_dgm",
+            "netbios_ns",
+            "netbios_ssn",
+            "netstat",
+            "nnsp",
+            "nntp",
+            "ntp_u",
+            "other",
+            "pm_dump",
+            "pop_2",
+            "pop_3",
+            "printer",
+            "private",
+            "remote_job",
+            "rje",
+            "shell",
+            "smtp",
+            "sql_net",
+            "ssh",
+            "sunrpc",
+            "supdup",
+            "systat",
+            "telnet",
+            "tftp_u",
+            "tim_i",
+            "time",
+            "urp_i",
+            "uucp",
+            "uucp_path",
+            "vmnet",
+            "whois"
+          ],
+          "distribution": {
+            "http": {
+              "count": 7853,
+              "percentage": 34.8341
+            },
+            "private": {
+              "count": 4774,
+              "percentage": 21.1764
+            },
+            "telnet": {
+              "count": 1626,
+              "percentage": 7.2126
+            },
+            "pop_3": {
+              "count": 1019,
+              "percentage": 4.52
+            },
+            "smtp": {
+              "count": 934,
+              "percentage": 4.143
+            },
+            "domain_u": {
+              "count": 894,
+              "percentage": 3.9656
+            },
+            "ftp_data": {
+              "count": 851,
+              "percentage": 3.7748
+            },
+            "other": {
+              "count": 838,
+              "percentage": 3.7172
+            },
+            "ecr_i": {
+              "count": 752,
+              "percentage": 3.3357
+            },
+            "ftp": {
+              "count": 692,
+              "percentage": 3.0696
+            },
+            "imap4": {
+              "count": 306,
+              "percentage": 1.3573
+            },
+            "eco_i": {
+              "count": 262,
+              "percentage": 1.1622
+            },
+            "sunrpc": {
+              "count": 159,
+              "percentage": 0.7053
+            },
+            "finger": {
+              "count": 136,
+              "percentage": 0.6033
+            },
+            "auth": {
+              "count": 67,
+              "percentage": 0.2972
+            },
+            "domain": {
+              "count": 51,
+              "percentage": 0.2262
+            },
+            "uucp": {
+              "count": 50,
+              "percentage": 0.2218
+            },
+            "iso_tsap": {
+              "count": 48,
+              "percentage": 0.2129
+            },
+            "uucp_path": {
+              "count": 46,
+              "percentage": 0.204
+            },
+            "bgp": {
+              "count": 46,
+              "percentage": 0.204
+            },
+            "Z39_50": {
+              "count": 45,
+              "percentage": 0.1996
+            },
+            "vmnet": {
+              "count": 43,
+              "percentage": 0.1907
+            },
+            "nnsp": {
+              "count": 42,
+              "percentage": 0.1863
+            },
+            "link": {
+              "count": 41,
+              "percentage": 0.1819
+            },
+            "ctf": {
+              "count": 41,
+              "percentage": 0.1819
+            },
+            "courier": {
+              "count": 40,
+              "percentage": 0.1774
+            },
+            "whois": {
+              "count": 40,
+              "percentage": 0.1774
+            },
+            "name": {
+              "count": 37,
+              "percentage": 0.1641
+            },
+            "echo": {
+              "count": 37,
+              "percentage": 0.1641
+            },
+            "netbios_ns": {
+              "count": 36,
+              "percentage": 0.1597
+            },
+            "http_443": {
+              "count": 36,
+              "percentage": 0.1597
+            },
+            "time": {
+              "count": 36,
+              "percentage": 0.1597
+            },
+            "csnet_ns": {
+              "count": 34,
+              "percentage": 0.1508
+            },
+            "gopher": {
+              "count": 34,
+              "percentage": 0.1508
+            },
+            "efs": {
+              "count": 33,
+              "percentage": 0.1464
+            },
+            "mtp": {
+              "count": 32,
+              "percentage": 0.1419
+            },
+            "systat": {
+              "count": 32,
+              "percentage": 0.1419
+            },
+            "login": {
+              "count": 29,
+              "percentage": 0.1286
+            },
+            "daytime": {
+              "count": 28,
+              "percentage": 0.1242
+            },
+            "exec": {
+              "count": 27,
+              "percentage": 0.1198
+            },
+            "supdup": {
+              "count": 27,
+              "percentage": 0.1198
+            },
+            "discard": {
+              "count": 26,
+              "percentage": 0.1153
+            },
+            "ssh": {
+              "count": 26,
+              "percentage": 0.1153
+            },
+            "netstat": {
+              "count": 26,
+              "percentage": 0.1153
+            },
+            "netbios_dgm": {
+              "count": 25,
+              "percentage": 0.1109
+            },
+            "kshell": {
+              "count": 24,
+              "percentage": 0.1065
+            },
+            "urp_i": {
+              "count": 23,
+              "percentage": 0.102
+            },
+            "hostnames": {
+              "count": 23,
+              "percentage": 0.102
+            },
+            "nntp": {
+              "count": 21,
+              "percentage": 0.0932
+            },
+            "klogin": {
+              "count": 21,
+              "percentage": 0.0932
+            },
+            "ldap": {
+              "count": 19,
+              "percentage": 0.0843
+            },
+            "sql_net": {
+              "count": 18,
+              "percentage": 0.0798
+            },
+            "shell": {
+              "count": 16,
+              "percentage": 0.071
+            },
+            "pm_dump": {
+              "count": 16,
+              "percentage": 0.071
+            },
+            "netbios_ssn": {
+              "count": 15,
+              "percentage": 0.0665
+            },
+            "X11": {
+              "count": 15,
+              "percentage": 0.0665
+            },
+            "remote_job": {
+              "count": 14,
+              "percentage": 0.0621
+            },
+            "pop_2": {
+              "count": 13,
+              "percentage": 0.0577
+            },
+            "IRC": {
+              "count": 13,
+              "percentage": 0.0577
+            },
+            "printer": {
+              "count": 11,
+              "percentage": 0.0488
+            },
+            "ntp_u": {
+              "count": 10,
+              "percentage": 0.0444
+            },
+            "rje": {
+              "count": 8,
+              "percentage": 0.0355
+            },
+            "tim_i": {
+              "count": 6,
+              "percentage": 0.0266
+            },
+            "tftp_u": {
+              "count": 1,
+              "percentage": 0.0044
+            }
+          }
+        },
+        "flag": {
+          "unique_count": 11,
+          "unique_values": [
+            "OTH",
+            "REJ",
+            "RSTO",
+            "RSTOS0",
+            "RSTR",
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "SF",
+            "SH"
+          ],
+          "distribution": {
+            "SF": {
+              "count": 14875,
+              "percentage": 65.9821
+            },
+            "REJ": {
+              "count": 3850,
+              "percentage": 17.0777
+            },
+            "S0": {
+              "count": 2013,
+              "percentage": 8.9292
+            },
+            "RSTO": {
+              "count": 773,
+              "percentage": 3.4289
+            },
+            "RSTR": {
+              "count": 669,
+              "percentage": 2.9675
+            },
+            "S3": {
+              "count": 249,
+              "percentage": 1.1045
+            },
+            "SH": {
+              "count": 73,
+              "percentage": 0.3238
+            },
+            "S1": {
+              "count": 21,
+              "percentage": 0.0932
+            },
+            "S2": {
+              "count": 15,
+              "percentage": 0.0665
+            },
+            "OTH": {
+              "count": 4,
+              "percentage": 0.0177
+            },
+            "RSTOS0": {
+              "count": 2,
+              "percentage": 0.0089
+            }
+          }
+        }
+      },
+      "numerical_features": {
+        "duration": {
+          "count": 22544,
+          "mean": 218.85907558552165,
+          "std": 1407.1766119045014,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 57715.0,
+          "zero_count": 19018,
+          "zero_percentage": 84.3595
+        },
+        "src_bytes": {
+          "count": 22544,
+          "mean": 10395.450230660043,
+          "std": 472786.4310880997,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 54.0,
+          "q75": 287.0,
+          "max": 62825648.0,
+          "zero_count": 7626,
+          "zero_percentage": 33.8272
+        },
+        "dst_bytes": {
+          "count": 22544,
+          "mean": 2056.0188076650106,
+          "std": 21219.29760945955,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 46.0,
+          "q75": 601.0,
+          "max": 1345927.0,
+          "zero_count": 9366,
+          "zero_percentage": 41.5454
+        },
+        "land": {
+          "count": 22544,
+          "mean": 0.0003105039034776437,
+          "std": 0.017618775791094696,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 22537,
+          "zero_percentage": 99.9689
+        },
+        "wrong_fragment": {
+          "count": 22544,
+          "mean": 0.008427963094393186,
+          "std": 0.14259878559946113,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 3.0,
+          "zero_count": 22444,
+          "zero_percentage": 99.5564
+        },
+        "urgent": {
+          "count": 22544,
+          "mean": 0.0007097232079489,
+          "std": 0.03647309030387034,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 3.0,
+          "zero_count": 22534,
+          "zero_percentage": 99.9556
+        },
+        "hot": {
+          "count": 22544,
+          "mean": 0.10539389638041163,
+          "std": 0.9284280387695629,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 101.0,
+          "zero_count": 21537,
+          "zero_percentage": 95.5332
+        },
+        "num_failed_logins": {
+          "count": 22544,
+          "mean": 0.021646557842441447,
+          "std": 0.15032775261555983,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 4.0,
+          "zero_count": 22066,
+          "zero_percentage": 97.8797
+        },
+        "logged_in": {
+          "count": 22544,
+          "mean": 0.4422019162526615,
+          "std": 0.4966591620452154,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 1.0,
+          "max": 1.0,
+          "zero_count": 12575,
+          "zero_percentage": 55.7798
+        },
+        "num_compromised": {
+          "count": 22544,
+          "mean": 0.11989886444286728,
+          "std": 7.269597239268334,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 796.0,
+          "zero_count": 22175,
+          "zero_percentage": 98.3632
+        },
+        "root_shell": {
+          "count": 22544,
+          "mean": 0.0024396735273243433,
+          "std": 0.049333857334324945,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 22489,
+          "zero_percentage": 99.756
+        },
+        "su_attempted": {
+          "count": 22544,
+          "mean": 0.00026614620298083747,
+          "std": 0.021060053298918652,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 2.0,
+          "zero_count": 22540,
+          "zero_percentage": 99.9823
+        },
+        "num_root": {
+          "count": 22544,
+          "mean": 0.11466465578424415,
+          "std": 8.041613677729389,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 878.0,
+          "zero_count": 22496,
+          "zero_percentage": 99.7871
+        },
+        "num_file_creations": {
+          "count": 22544,
+          "mean": 0.00873846699787083,
+          "std": 0.6768416716916976,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 100.0,
+          "zero_count": 22502,
+          "zero_percentage": 99.8137
+        },
+        "num_shells": {
+          "count": 22544,
+          "mean": 0.0011533002129169624,
+          "std": 0.04801429563660692,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 5.0,
+          "zero_count": 22525,
+          "zero_percentage": 99.9157
+        },
+        "num_access_files": {
+          "count": 22544,
+          "mean": 0.0035486160397444995,
+          "std": 0.06782928760736376,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 4.0,
+          "zero_count": 22472,
+          "zero_percentage": 99.6806
+        },
+        "num_outbound_cmds": {
+          "count": 22544,
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 0.0,
+          "zero_count": 22544,
+          "zero_percentage": 100.0
+        },
+        "is_host_login": {
+          "count": 22544,
+          "mean": 0.0004879347054648687,
+          "std": 0.022084344211421407,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 22533,
+          "zero_percentage": 99.9512
+        },
+        "is_guest_login": {
+          "count": 22544,
+          "mean": 0.028433286018452804,
+          "std": 0.16621088921345506,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 21903,
+          "zero_percentage": 97.1567
+        },
+        "count": {
+          "count": 22544,
+          "mean": 79.02834457061746,
+          "std": 128.53924784863824,
+          "min": 0.0,
+          "q25": 1.0,
+          "median": 8.0,
+          "q75": 123.25,
+          "max": 511.0,
+          "zero_count": 1,
+          "zero_percentage": 0.0044
+        },
+        "srv_count": {
+          "count": 22544,
+          "mean": 31.124378992193044,
+          "std": 89.06253170429116,
+          "min": 0.0,
+          "q25": 1.0,
+          "median": 6.0,
+          "q75": 16.0,
+          "max": 511.0,
+          "zero_count": 1,
+          "zero_percentage": 0.0044
+        },
+        "serror_rate": {
+          "count": 22544,
+          "mean": 0.10292361603974452,
+          "std": 0.29536686163330456,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 19194,
+          "zero_percentage": 85.1402
+        },
+        "srv_serror_rate": {
+          "count": 22544,
+          "mean": 0.10363511355571327,
+          "std": 0.2983316072415837,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 19631,
+          "zero_percentage": 87.0786
+        },
+        "rerror_rate": {
+          "count": 22544,
+          "mean": 0.23846300567778567,
+          "std": 0.4161176449934063,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.25,
+          "max": 1.0,
+          "zero_count": 16781,
+          "zero_percentage": 74.4367
+        },
+        "srv_rerror_rate": {
+          "count": 22544,
+          "mean": 0.23517876153300213,
+          "std": 0.4162149433907462,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.07250000000000001,
+          "max": 1.0,
+          "zero_count": 16896,
+          "zero_percentage": 74.9468
+        },
+        "same_srv_rate": {
+          "count": 22544,
+          "mean": 0.7403446593328601,
+          "std": 0.41249601450635925,
+          "min": 0.0,
+          "q25": 0.25,
+          "median": 1.0,
+          "q75": 1.0,
+          "max": 1.0,
+          "zero_count": 744,
+          "zero_percentage": 3.3002
+        },
+        "diff_srv_rate": {
+          "count": 22544,
+          "mean": 0.09407381121362669,
+          "std": 0.259137622121151,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.06,
+          "max": 1.0,
+          "zero_count": 15847,
+          "zero_percentage": 70.2936
+        },
+        "srv_diff_host_rate": {
+          "count": 22544,
+          "mean": 0.09811036195883606,
+          "std": 0.2535453005313358,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 17569,
+          "zero_percentage": 77.932
+        },
+        "dst_host_count": {
+          "count": 22544,
+          "mean": 193.8694109297374,
+          "std": 94.0356630199968,
+          "min": 0.0,
+          "q25": 121.0,
+          "median": 255.0,
+          "q75": 255.0,
+          "max": 255.0,
+          "zero_count": 1,
+          "zero_percentage": 0.0044
+        },
+        "dst_host_srv_count": {
+          "count": 22544,
+          "mean": 140.75053229240595,
+          "std": 111.7839721699248,
+          "min": 0.0,
+          "q25": 15.0,
+          "median": 168.0,
+          "q75": 255.0,
+          "max": 255.0,
+          "zero_count": 1,
+          "zero_percentage": 0.0044
+        },
+        "dst_host_same_srv_rate": {
+          "count": 22544,
+          "mean": 0.6087216110716821,
+          "std": 0.43568815135630096,
+          "min": 0.0,
+          "q25": 0.07,
+          "median": 0.92,
+          "q75": 1.0,
+          "max": 1.0,
+          "zero_count": 1377,
+          "zero_percentage": 6.1081
+        },
+        "dst_host_diff_srv_rate": {
+          "count": 22544,
+          "mean": 0.09053983321504613,
+          "std": 0.22071684680119635,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.01,
+          "q75": 0.06,
+          "max": 1.0,
+          "zero_count": 9194,
+          "zero_percentage": 40.7825
+        },
+        "dst_host_same_src_port_rate": {
+          "count": 22544,
+          "mean": 0.13226091199432222,
+          "std": 0.3062682666129218,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.03,
+          "max": 1.0,
+          "zero_count": 12656,
+          "zero_percentage": 56.1391
+        },
+        "dst_host_srv_diff_host_rate": {
+          "count": 22544,
+          "mean": 0.01963848474095103,
+          "std": 0.08539388286593137,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.01,
+          "max": 1.0,
+          "zero_count": 16330,
+          "zero_percentage": 72.4361
+        },
+        "dst_host_serror_rate": {
+          "count": 22544,
+          "mean": 0.09781360894251243,
+          "std": 0.2731387378579834,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 17926,
+          "zero_percentage": 79.5156
+        },
+        "dst_host_srv_serror_rate": {
+          "count": 22544,
+          "mean": 0.09942601135557133,
+          "std": 0.28186627899845423,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.0,
+          "max": 1.0,
+          "zero_count": 18916,
+          "zero_percentage": 83.907
+        },
+        "dst_host_rerror_rate": {
+          "count": 22544,
+          "mean": 0.2333849361249113,
+          "std": 0.38722880466757315,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.36,
+          "max": 1.0,
+          "zero_count": 13369,
+          "zero_percentage": 59.3018
+        },
+        "dst_host_srv_rerror_rate": {
+          "count": 22544,
+          "mean": 0.22668293115684884,
+          "std": 0.4008748777298267,
+          "min": 0.0,
+          "q25": 0.0,
+          "median": 0.0,
+          "q75": 0.17,
+          "max": 1.0,
+          "zero_count": 15293,
+          "zero_percentage": 67.8362
+        }
+      },
+      "zero_variance_numerical_features": [
+        "num_outbound_cmds"
+      ],
+      "difficulty_level_summary": {
+        "min": 0,
+        "max": 21,
+        "mean": 18.018,
+        "median": 20.0,
+        "note": "Metadata only; excluded from ML input features."
+      }
+    }
+  },
+  "train_vs_test_comparison": {
+    "binary_split_comparison": {
+      "train": {
+        "normal": {
+          "count": 67343,
+          "percentage": 53.4583
+        },
+        "attack": {
+          "count": 58630,
+          "percentage": 46.5417
+        }
+      },
+      "test": {
+        "normal": {
+          "count": 9711,
+          "percentage": 43.0758
+        },
+        "attack": {
+          "count": 12833,
+          "percentage": 56.9242
+        }
+      }
+    },
+    "total_unique_labels_combined": 40,
+    "train_unique_labels": 23,
+    "test_unique_labels": 38,
+    "labels_only_in_train": [
+      "spy",
+      "warezclient"
+    ],
+    "labels_only_in_test_unseen_attacks": [
+      "apache2",
+      "httptunnel",
+      "mailbomb",
+      "mscan",
+      "named",
+      "processtable",
+      "ps",
+      "saint",
+      "sendmail",
+      "snmpgetattack",
+      "snmpguess",
+      "sqlattack",
+      "udpstorm",
+      "worm",
+      "xlock",
+      "xsnoop",
+      "xterm"
+    ],
+    "unseen_test_label_record_count": 3750,
+    "unseen_test_label_record_percentage": 16.6341,
+    "label_comparison": {
+      "apache2": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 737,
+        "test_percentage": 3.2692,
+        "present_in": "test_only"
+      },
+      "back": {
+        "train_count": 956,
+        "train_percentage": 0.7589,
+        "test_count": 359,
+        "test_percentage": 1.5924,
+        "present_in": "both"
+      },
+      "buffer_overflow": {
+        "train_count": 30,
+        "train_percentage": 0.0238,
+        "test_count": 20,
+        "test_percentage": 0.0887,
+        "present_in": "both"
+      },
+      "ftp_write": {
+        "train_count": 8,
+        "train_percentage": 0.0064,
+        "test_count": 3,
+        "test_percentage": 0.0133,
+        "present_in": "both"
+      },
+      "guess_passwd": {
+        "train_count": 53,
+        "train_percentage": 0.0421,
+        "test_count": 1231,
+        "test_percentage": 5.4604,
+        "present_in": "both"
+      },
+      "httptunnel": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 133,
+        "test_percentage": 0.59,
+        "present_in": "test_only"
+      },
+      "imap": {
+        "train_count": 11,
+        "train_percentage": 0.0087,
+        "test_count": 1,
+        "test_percentage": 0.0044,
+        "present_in": "both"
+      },
+      "ipsweep": {
+        "train_count": 3599,
+        "train_percentage": 2.857,
+        "test_count": 141,
+        "test_percentage": 0.6254,
+        "present_in": "both"
+      },
+      "land": {
+        "train_count": 18,
+        "train_percentage": 0.0143,
+        "test_count": 7,
+        "test_percentage": 0.0311,
+        "present_in": "both"
+      },
+      "loadmodule": {
+        "train_count": 9,
+        "train_percentage": 0.0071,
+        "test_count": 2,
+        "test_percentage": 0.0089,
+        "present_in": "both"
+      },
+      "mailbomb": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 293,
+        "test_percentage": 1.2997,
+        "present_in": "test_only"
+      },
+      "mscan": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 996,
+        "test_percentage": 4.418,
+        "present_in": "test_only"
+      },
+      "multihop": {
+        "train_count": 7,
+        "train_percentage": 0.0056,
+        "test_count": 18,
+        "test_percentage": 0.0798,
+        "present_in": "both"
+      },
+      "named": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 17,
+        "test_percentage": 0.0754,
+        "present_in": "test_only"
+      },
+      "neptune": {
+        "train_count": 41214,
+        "train_percentage": 32.7165,
+        "test_count": 4657,
+        "test_percentage": 20.6574,
+        "present_in": "both"
+      },
+      "nmap": {
+        "train_count": 1493,
+        "train_percentage": 1.1852,
+        "test_count": 73,
+        "test_percentage": 0.3238,
+        "present_in": "both"
+      },
+      "normal": {
+        "train_count": 67343,
+        "train_percentage": 53.4583,
+        "test_count": 9711,
+        "test_percentage": 43.0758,
+        "present_in": "both"
+      },
+      "perl": {
+        "train_count": 3,
+        "train_percentage": 0.0024,
+        "test_count": 2,
+        "test_percentage": 0.0089,
+        "present_in": "both"
+      },
+      "phf": {
+        "train_count": 4,
+        "train_percentage": 0.0032,
+        "test_count": 2,
+        "test_percentage": 0.0089,
+        "present_in": "both"
+      },
+      "pod": {
+        "train_count": 201,
+        "train_percentage": 0.1596,
+        "test_count": 41,
+        "test_percentage": 0.1819,
+        "present_in": "both"
+      },
+      "portsweep": {
+        "train_count": 2931,
+        "train_percentage": 2.3267,
+        "test_count": 157,
+        "test_percentage": 0.6964,
+        "present_in": "both"
+      },
+      "processtable": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 685,
+        "test_percentage": 3.0385,
+        "present_in": "test_only"
+      },
+      "ps": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 15,
+        "test_percentage": 0.0665,
+        "present_in": "test_only"
+      },
+      "rootkit": {
+        "train_count": 10,
+        "train_percentage": 0.0079,
+        "test_count": 13,
+        "test_percentage": 0.0577,
+        "present_in": "both"
+      },
+      "saint": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 319,
+        "test_percentage": 1.415,
+        "present_in": "test_only"
+      },
+      "satan": {
+        "train_count": 3633,
+        "train_percentage": 2.884,
+        "test_count": 735,
+        "test_percentage": 3.2603,
+        "present_in": "both"
+      },
+      "sendmail": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 14,
+        "test_percentage": 0.0621,
+        "present_in": "test_only"
+      },
+      "smurf": {
+        "train_count": 2646,
+        "train_percentage": 2.1005,
+        "test_count": 665,
+        "test_percentage": 2.9498,
+        "present_in": "both"
+      },
+      "snmpgetattack": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 178,
+        "test_percentage": 0.7896,
+        "present_in": "test_only"
+      },
+      "snmpguess": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 331,
+        "test_percentage": 1.4682,
+        "present_in": "test_only"
+      },
+      "spy": {
+        "train_count": 2,
+        "train_percentage": 0.0016,
+        "test_count": 0,
+        "test_percentage": 0.0,
+        "present_in": "train_only"
+      },
+      "sqlattack": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 2,
+        "test_percentage": 0.0089,
+        "present_in": "test_only"
+      },
+      "teardrop": {
+        "train_count": 892,
+        "train_percentage": 0.7081,
+        "test_count": 12,
+        "test_percentage": 0.0532,
+        "present_in": "both"
+      },
+      "udpstorm": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 2,
+        "test_percentage": 0.0089,
+        "present_in": "test_only"
+      },
+      "warezclient": {
+        "train_count": 890,
+        "train_percentage": 0.7065,
+        "test_count": 0,
+        "test_percentage": 0.0,
+        "present_in": "train_only"
+      },
+      "warezmaster": {
+        "train_count": 20,
+        "train_percentage": 0.0159,
+        "test_count": 944,
+        "test_percentage": 4.1874,
+        "present_in": "both"
+      },
+      "worm": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 2,
+        "test_percentage": 0.0089,
+        "present_in": "test_only"
+      },
+      "xlock": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 9,
+        "test_percentage": 0.0399,
+        "present_in": "test_only"
+      },
+      "xsnoop": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 4,
+        "test_percentage": 0.0177,
+        "present_in": "test_only"
+      },
+      "xterm": {
+        "train_count": 0,
+        "train_percentage": 0.0,
+        "test_count": 13,
+        "test_percentage": 0.0577,
+        "present_in": "test_only"
+      }
+    },
+    "categorical_category_overlap": {
+      "protocol_type": {
+        "train_unique_count": 3,
+        "test_unique_count": 3,
+        "shared_categories": [
+          "icmp",
+          "tcp",
+          "udp"
+        ],
+        "train_only_categories": [],
+        "test_only_categories": []
+      },
+      "service": {
+        "train_unique_count": 70,
+        "test_unique_count": 64,
+        "shared_categories": [
+          "IRC",
+          "X11",
+          "Z39_50",
+          "auth",
+          "bgp",
+          "courier",
+          "csnet_ns",
+          "ctf",
+          "daytime",
+          "discard",
+          "domain",
+          "domain_u",
+          "echo",
+          "eco_i",
+          "ecr_i",
+          "efs",
+          "exec",
+          "finger",
+          "ftp",
+          "ftp_data",
+          "gopher",
+          "hostnames",
+          "http",
+          "http_443",
+          "imap4",
+          "iso_tsap",
+          "klogin",
+          "kshell",
+          "ldap",
+          "link",
+          "login",
+          "mtp",
+          "name",
+          "netbios_dgm",
+          "netbios_ns",
+          "netbios_ssn",
+          "netstat",
+          "nnsp",
+          "nntp",
+          "ntp_u",
+          "other",
+          "pm_dump",
+          "pop_2",
+          "pop_3",
+          "printer",
+          "private",
+          "remote_job",
+          "rje",
+          "shell",
+          "smtp",
+          "sql_net",
+          "ssh",
+          "sunrpc",
+          "supdup",
+          "systat",
+          "telnet",
+          "tftp_u",
+          "tim_i",
+          "time",
+          "urp_i",
+          "uucp",
+          "uucp_path",
+          "vmnet",
+          "whois"
+        ],
+        "train_only_categories": [
+          "aol",
+          "harvest",
+          "http_2784",
+          "http_8001",
+          "red_i",
+          "urh_i"
+        ],
+        "test_only_categories": []
+      },
+      "flag": {
+        "train_unique_count": 11,
+        "test_unique_count": 11,
+        "shared_categories": [
+          "OTH",
+          "REJ",
+          "RSTO",
+          "RSTOS0",
+          "RSTR",
+          "S0",
+          "S1",
+          "S2",
+          "S3",
+          "SF",
+          "SH"
+        ],
+        "train_only_categories": [],
+        "test_only_categories": []
+      }
+    }
+  },
+  "generated_plots": [
+    "docs/eda/plots/normal_vs_attack_distribution.png",
+    "docs/eda/plots/top_15_attack_categories.png",
+    "docs/eda/plots/protocol_distribution.png",
+    "docs/eda/plots/service_distribution.png",
+    "docs/eda/plots/numerical_correlation_heatmap.png",
+    "docs/eda/plots/selected_numerical_distributions.png"
+  ]
+}
