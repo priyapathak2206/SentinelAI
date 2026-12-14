@@ -1,0 +1,296 @@
+{
+  "project": "SentinelAI",
+  "phase": "Phase 6 - Model Training & Validation Comparison",
+  "generated_at_utc": "2026-12-14T14:00:51.956434+00:00",
+  "sources": {
+    "train_processed": "ml/data/processed/train_processed.npz",
+    "test_processed_holdout": "ml/data/processed/test_processed.npz",
+    "preprocessing_pipeline": "ml/models/preprocessing_pipeline.joblib",
+    "feature_names_json": "ml/data/processed/feature_names.json"
+  },
+  "input_validation": {
+    "train_shape": [
+      125973,
+      121
+    ],
+    "test_holdout_shape_verified": [
+      22544,
+      121
+    ],
+    "feature_order_matches_pipeline": true,
+    "nan_values_found": false,
+    "infinite_values_found": false,
+    "kdd_test_used_for_training_or_validation": false
+  },
+  "split_summary": {
+    "full_train_rows": 125973,
+    "feature_count": 121,
+    "train_split_rows": 100778,
+    "train_split_normal_0": 53874,
+    "train_split_attack_1": 46904,
+    "val_split_rows": 25195,
+    "val_split_normal_0": 13469,
+    "val_split_attack_1": 11726,
+    "validation_fraction": 0.2,
+    "stratified": true
+  },
+  "training_config": {
+    "random_state": 42,
+    "target_mapping": {
+      "normal": 0,
+      "attack": 1
+    },
+    "class_imbalance_strategy": "balanced class_weight (sklearn) and train-fold scale_pos_weight (XGBoost)",
+    "xgb_scale_pos_weight": 1.148601
+  },
+  "results": [
+    {
+      "model_key": "logistic_regression",
+      "model_name": "Logistic Regression",
+      "accuracy": 0.983528,
+      "precision": 0.982592,
+      "recall": 0.982006,
+      "f1_score": 0.982299,
+      "training_time_sec": 5.2061,
+      "prediction_time_sec": 0.0121,
+      "confusion_matrix": {
+        "labels": [
+          "normal (0)",
+          "attack (1)"
+        ],
+        "matrix": [
+          [
+            13265,
+            204
+          ],
+          [
+            211,
+            11515
+          ]
+        ],
+        "tn": 13265,
+        "fp": 204,
+        "fn": 211,
+        "tp": 11515
+      },
+      "saved_model_path": "ml/models/logistic_regression.joblib",
+      "save_format": "joblib",
+      "hyperparameters": {
+        "C": "deprecated",
+        "alpha": 1.0,
+        "class_weight": "balanced",
+        "dual": "deprecated",
+        "fit_intercept": true,
+        "intercept_scaling": "deprecated",
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "model_key": "decision_tree",
+      "model_name": "Decision Tree",
+      "accuracy": 0.998809,
+      "precision": 0.997872,
+      "recall": 0.999574,
+      "f1_score": 0.998722,
+      "training_time_sec": 3.0034,
+      "prediction_time_sec": 0.0138,
+      "confusion_matrix": {
+        "labels": [
+          "normal (0)",
+          "attack (1)"
+        ],
+        "matrix": [
+          [
+            13444,
+            25
+          ],
+          [
+            5,
+            11721
+          ]
+        ],
+        "tn": 13444,
+        "fp": 25,
+        "fn": 5,
+        "tp": 11721
+      },
+      "saved_model_path": "ml/models/decision_tree.joblib",
+      "save_format": "joblib",
+      "hyperparameters": {
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 20,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 5,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      }
+    },
+    {
+      "model_key": "random_forest",
+      "model_name": "Random Forest",
+      "accuracy": 0.99877,
+      "precision": 0.999317,
+      "recall": 0.998039,
+      "f1_score": 0.998677,
+      "training_time_sec": 16.035,
+      "prediction_time_sec": 0.4621,
+      "confusion_matrix": {
+        "labels": [
+          "normal (0)",
+          "attack (1)"
+        ],
+        "matrix": [
+          [
+            13461,
+            8
+          ],
+          [
+            23,
+            11703
+          ]
+        ],
+        "tn": 13461,
+        "fp": 8,
+        "fn": 23,
+        "tp": 11703
+      },
+      "saved_model_path": "ml/models/random_forest.joblib",
+      "save_format": "joblib",
+      "hyperparameters": {
+        "bootstrap": true,
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": 25,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 4,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "model_key": "xgboost",
+      "model_name": "XGBoost",
+      "accuracy": 0.999286,
+      "precision": 0.999147,
+      "recall": 0.999318,
+      "f1_score": 0.999233,
+      "training_time_sec": 16.9558,
+      "prediction_time_sec": 0.0853,
+      "confusion_matrix": {
+        "labels": [
+          "normal (0)",
+          "attack (1)"
+        ],
+        "matrix": [
+          [
+            13459,
+            10
+          ],
+          [
+            8,
+            11718
+          ]
+        ],
+        "tn": 13459,
+        "fp": 10,
+        "fn": 8,
+        "tp": 11718
+      },
+      "saved_model_path": "ml/models/xgboost.json",
+      "save_format": "xgboost_json",
+      "hyperparameters": {
+        "objective": "binary:logistic",
+        "base_score": null,
+        "booster": null,
+        "callbacks": null,
+        "colsample_bylevel": null,
+        "colsample_bynode": null,
+        "colsample_bytree": 0.8,
+        "device": null,
+        "early_stopping_rounds": null,
+        "enable_categorical": true,
+        "eval_metric": "logloss",
+        "feature_types": null,
+        "feature_weights": null,
+        "gamma": null,
+        "grow_policy": null,
+        "importance_type": null,
+        "interaction_constraints": null,
+        "learning_rate": 0.1,
+        "max_bin": null,
+        "max_cat_threshold": null,
+        "max_cat_to_onehot": null,
+        "max_delta_step": null,
+        "max_depth": 6,
+        "max_leaves": null,
+        "min_child_weight": null,
+        "missing": NaN,
+        "monotone_constraints": null,
+        "multi_strategy": null,
+        "n_estimators": 300,
+        "n_jobs": -1,
+        "num_parallel_tree": null,
+        "random_state": 42,
+        "reg_alpha": null,
+        "reg_lambda": null,
+        "sampling_method": null,
+        "scale_pos_weight": 1.1486013986013985,
+        "subsample": 0.8,
+        "tree_method": "hist",
+        "validate_parameters": null,
+        "verbosity": null
+      }
+    }
+  ],
+  "best_validation_model": {
+    "selection_criterion": "Primary: Validation F1-score (Attack=1); Secondary: Attack Recall and Precision",
+    "best_model_key": "xgboost",
+    "best_model_name": "XGBoost",
+    "best_model_path": "ml/models/xgboost.json",
+    "f1_score": 0.999233,
+    "recall": 0.999318,
+    "precision": 0.999147,
+    "accuracy": 0.999286,
+    "ranking_order": [
+      "XGBoost",
+      "Decision Tree",
+      "Random Forest",
+      "Logistic Regression"
+    ]
+  },
+  "artifacts": {
+    "model_comparison_csv": "docs/training/model_comparison.csv",
+    "model_comparison_json": "docs/training/model_comparison.json",
+    "training_report": "docs/training/training_report.txt",
+    "model_metadata_json": "ml/models/model_metadata.json",
+    "confusion_matrix_plot": "docs/training/plots/validation_confusion_matrices.png",
+    "metrics_comparison_plot": "docs/training/plots/model_comparison_metrics.png",
+    "timing_comparison_plot": "docs/training/plots/model_timing_comparison.png"
+  }
+}

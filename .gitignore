@@ -45,3 +45,6 @@ ml/models/*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Include model comparison report
+!docs/training/model_comparison.csv

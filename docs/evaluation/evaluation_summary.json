@@ -1,0 +1,94 @@
+{
+  "project": "SentinelAI",
+  "phase": "Phase 7 - Final Holdout Evaluation",
+  "generated_at_utc": "2026-12-14T14:03:38.115160+00:00",
+  "sources": {
+    "model_path": "ml/models/xgboost.json",
+    "model_metadata_path": "ml/models/model_metadata.json",
+    "test_processed_path": "ml/data/processed/test_processed.npz"
+  },
+  "verification": {
+    "test_samples": 22544,
+    "test_normal_0_count": 9711,
+    "test_attack_1_count": 12833,
+    "feature_count": 121,
+    "feature_order_verified": true,
+    "single_pass_evaluation": true,
+    "model_retrained": false,
+    "threshold_tuned_on_test": false
+  },
+  "prediction_time_sec": 0.0839,
+  "metrics": {
+    "accuracy": 0.798838,
+    "attack_precision": 0.96945,
+    "attack_recall": 0.667654,
+    "attack_f1_score": 0.790734,
+    "specificity": 0.972196,
+    "false_positive_rate": 0.027804,
+    "false_negative_rate": 0.332346,
+    "confusion_matrix": {
+      "labels": [
+        "Normal (0)",
+        "Attack (1)"
+      ],
+      "matrix": [
+        [
+          9441,
+          270
+        ],
+        [
+          4265,
+          8568
+        ]
+      ],
+      "tn": 9441,
+      "fp": 270,
+      "fn": 4265,
+      "tp": 8568
+    }
+  },
+  "classification_report": {
+    "Normal (0)": {
+      "precision": 0.6888224135415146,
+      "recall": 0.9721964782205746,
+      "f1-score": 0.8063372763377034,
+      "support": 9711.0
+    },
+    "Attack (1)": {
+      "precision": 0.9694501018329938,
+      "recall": 0.6676537052910465,
+      "f1-score": 0.7907341608601357,
+      "support": 12833.0
+    },
+    "accuracy": 0.7988378282469837,
+    "macro avg": {
+      "precision": 0.8291362576872543,
+      "recall": 0.8199250917558105,
+      "f1-score": 0.7985357185989195,
+      "support": 22544.0
+    },
+    "weighted avg": {
+      "precision": 0.8485675840456202,
+      "recall": 0.7988378282469837,
+      "f1-score": 0.7974553218964495,
+      "support": 22544.0
+    }
+  },
+  "validation_reference": {
+    "accuracy": 0.999286,
+    "precision": 0.999147,
+    "recall": 0.999318,
+    "f1_score": 0.999233
+  },
+  "limitations": [
+    "Unseen Attack Categories in KDDTest+: Prior EDA confirmed that KDDTest+ contains 17 attack types absent from KDDTrain+ (3,750 records, 16.63% of KDDTest+), including mscan, apache2, processtable, snmpguess, saint, and mailbomb. Supervised models trained only on KDDTrain+ have lower recall on novel attack distributions than on the in-distribution validation split.",
+    "Age and Domain Shift of NSL-KDD: NSL-KDD is derived from the 1998/1999 DARPA/KDD Cup network captures and does not reflect modern encrypted protocols (e.g., TLS 1.3, QUIC, HTTP/3), cloud-native workloads, or contemporary attack techniques.",
+    "Binary Classification Granularity: The evaluated model predicts Normal (0) versus Attack (1) without multi-class attack family classification (DoS, Probe, R2L, U2R).",
+    "Fixed Operating Threshold: Evaluation uses the default 0.50 probability threshold without test-set threshold optimization to preserve holdout integrity."
+  ],
+  "artifacts": {
+    "evaluation_report": "docs/evaluation/evaluation_report.txt",
+    "evaluation_summary_json": "docs/evaluation/evaluation_summary.json",
+    "confusion_matrix_plot": "docs/evaluation/plots/test_confusion_matrix.png"
+  }
+}

@@ -1,0 +1,59 @@
+====================================================================================
+SENTINELAI - FINAL HOLDOUT EVALUATION REPORT (PHASE 7)
+====================================================================================
+Generated (UTC): 2026-12-14T14:03:38.115160+00:00
+Model Artifact:  ml/models/xgboost.json
+Test Dataset:    ml/data/processed/test_processed.npz
+
+1. PRE-EVALUATION VERIFICATION & INTEGRITY POLICY
+------------------------------------------------------------------------------------
+Test Samples Evaluated:         22,544
+Feature Dimension & Order:      121 features (aligned with model_metadata.json)
+Single-Pass Holdout Evaluation: True (no retraining, no threshold tuning)
+Prediction Latency (KDDTest+):  0.0839 seconds
+
+2. FINAL TEST METRICS (KDDTest+)
+------------------------------------------------------------------------------------
+  Accuracy:            0.798838 (79.8838%)
+  Attack Precision:    0.969450 (96.9450%)
+  Attack Recall (TPR): 0.667654 (66.7654%)
+  Attack F1-Score:     0.790734 (79.0734%)
+  Specificity (TNR):   0.972196 (97.2196%)
+  False Positive Rate: 0.027804 (2.7804%)
+  False Negative Rate: 0.332346 (33.2346%)
+
+3. CONFUSION MATRIX (KDDTest+)
+------------------------------------------------------------------------------------
+  True Negatives  (Normal -> Normal): 9,441
+  False Positives (Normal -> Attack): 270
+  False Negatives (Attack -> Normal): 4,265
+  True Positives  (Attack -> Attack): 8,568
+
+4. CLASSIFICATION REPORT
+------------------------------------------------------------------------------------
+              precision    recall  f1-score   support
+
+  Normal (0)   0.688822  0.972196  0.806337      9711
+  Attack (1)   0.969450  0.667654  0.790734     12833
+
+    accuracy                       0.798838     22544
+   macro avg   0.829136  0.819925  0.798536     22544
+weighted avg   0.848568  0.798838  0.797455     22544
+
+5. VALIDATION (KDDTrain+ 20% SPLIT) VS. FINAL TEST (KDDTest+) COMPARISON
+------------------------------------------------------------------------------------
+  Validation (known attacks): Acc=0.999286, Prec=0.999147, Rec=0.999318, F1=0.999233
+  KDDTest+   (final holdout): Acc=0.798838, Prec=0.969450, Rec=0.667654, F1=0.790734
+
+6. KNOWN LIMITATIONS & INTERPRETATION NOTES
+------------------------------------------------------------------------------------
+  1. Unseen Attack Categories in KDDTest+: Prior EDA confirmed that KDDTest+ contains 17 attack types absent from KDDTrain+ (3,750 records, 16.63% of KDDTest+), including mscan, apache2, processtable, snmpguess, saint, and mailbomb. Supervised models trained only on KDDTrain+ have lower recall on novel attack distributions than on the in-distribution validation split.
+  2. Age and Domain Shift of NSL-KDD: NSL-KDD is derived from the 1998/1999 DARPA/KDD Cup network captures and does not reflect modern encrypted protocols (e.g., TLS 1.3, QUIC, HTTP/3), cloud-native workloads, or contemporary attack techniques.
+  3. Binary Classification Granularity: The evaluated model predicts Normal (0) versus Attack (1) without multi-class attack family classification (DoS, Probe, R2L, U2R).
+  4. Fixed Operating Threshold: Evaluation uses the default 0.50 probability threshold without test-set threshold optimization to preserve holdout integrity.
+
+7. GENERATED EVALUATION ARTIFACTS
+------------------------------------------------------------------------------------
+  - evaluation_report: docs/evaluation/evaluation_report.txt
+  - evaluation_summary_json: docs/evaluation/evaluation_summary.json
+  - confusion_matrix_plot: docs/evaluation/plots/test_confusion_matrix.png
